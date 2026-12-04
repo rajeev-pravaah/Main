@@ -3066,9 +3066,9 @@ public class Generator_priceBook_AllTC extends BaseClassForGEneratorContacts{
 			}
 		}
 		
-		@Test(dependsOnMethods = "TC_097VerifyOnhandColumnisPresentbesideCostColumn")
+		@Test(/*dependsOnMethods = "TC_097VerifyOnhandColumnisPresentbesideCostColumn"*/)
 		public void TC_098VerifyOnhandValueDisplayRespectivrRemainigQuantities() throws InterruptedException, EncryptedDocumentException, IOException {
-			/*
+			
 			//direct move to  product menu
 			//direct move to  product menu
 			//direct move to  product menu
@@ -3144,7 +3144,7 @@ public class Generator_priceBook_AllTC extends BaseClassForGEneratorContacts{
 			//comment till here while running batch file
 
 			//comment till here while running batch file
-			*/
+			
 			
 			
 			List<WebElement> values = gpb.getOnHandValuesFromProductsMenu();
@@ -3253,7 +3253,7 @@ public class Generator_priceBook_AllTC extends BaseClassForGEneratorContacts{
 			sharpValues.clear();
 
 			for (WebElement element : sharpcolumns) {
-			    sharpValues.add(element.getText().trim());
+			    sharpValues.add(element.getText().trim());  
 			}
 			
 			if (biohazardValues.size() == sharpValues.size()) {
@@ -3435,7 +3435,7 @@ public class Generator_priceBook_AllTC extends BaseClassForGEneratorContacts{
 				gpb.getSharpsButtonFromProductsMenu().click();
 				System.out.println("Clicked on Sharps button to open the Sharps popup");
 				utilityclassobject.gettest().log(Status.INFO, "Clicked on Sharps button to open the Sharps popup");
-				
+			
 				List<WebElement> sharpcolumns = gpb.getNonRCRAColmunsFromProductsMenu();
 
 				sharpValues.clear();
@@ -3592,25 +3592,89 @@ public class Generator_priceBook_AllTC extends BaseClassForGEneratorContacts{
 					
 				    
 				}
-			/*
+			
 			@Test(dependsOnMethods = "TC_108VerifyChemotherapyColumnandRCRAOtherColumnareSame")
-			public void TC_109VerifyChemotherapyHas9Items() throws InterruptedException, EncryptedDocumentException, IOException {
+			public void TC_109VerifyAbleTochangeContainerfromChemotherapytoPaperShreddingandDiplay8Items() throws InterruptedException, EncryptedDocumentException, IOException {
+				gpb.getPaperShreddingButtonFromProductsMenu().click();
+				System.out.println("Clicked on Paper Shredding button to open the Paper Shredding popup");
+				utilityclassobject.gettest().log(Status.INFO, "Clicked on Paper Shredding button to open the Paper Shredding popup");
+				 List<WebElement> items = gpb.getItemsList();
+				 //verify items are 8
+				 if (items.size() == 8) {
+					 System.out.println("There are exactly 8 Paper Shredding items displayed in the list :PASS");
+					 utilityclassobject.gettest().log(Status.PASS, "There are exactly 8 Paper Shredding items displayed in the list");
+				 } else {
+					 System.out.println("There are NOT exactly 8 Paper Shredding items displayed in the list. Actual count: " + items.size() + " :FAIL");
+					 utilityclassobject.gettest().log(Status.FAIL, "There are NOT exactly 8 Paper Shredding items displayed in the list. Actual count: " + items.size());
+				 }
+				 
+			
+			
+			}
+			
+			@Test(dependsOnMethods = "TC_109VerifyAbleTochangeContainerfromChemotherapytoPaperShreddingandDiplay8Items")
+			public void TC_110VerifyPaperShreddingColumnandChemotherapyColumnareSame() throws InterruptedException, EncryptedDocumentException, IOException {
+				List<String> paperShreddingValues = new ArrayList<>();
+				List<String> chemotherapyValues = new ArrayList<>();
 				
+				List<WebElement> paperShreddingcolmns = gpb.getPaperShreddingColmunsFromProductsMenu();
+
+				paperShreddingValues.clear();
+
+				for (WebElement element : paperShreddingcolmns) {
+					paperShreddingValues.add(element.getText().trim());
+				}
+				
+				//click on sharp button
 				gpb.getChemotherapyButtonFromProductsMenu().click();
 				System.out.println("Clicked on Chemotherapy button to open the Chemotherapy popup");
 				utilityclassobject.gettest().log(Status.INFO, "Clicked on Chemotherapy button to open the Chemotherapy popup");
-				 List<WebElement> items = gpb.getItemsList();
-				 //verify items are 9
-				 if (items.size() == 9) {
-					 System.out.println("There are exactly 9 Chemotherapy items displayed in the list :PASS");
-					 utilityclassobject.gettest().log(Status.PASS, "There are exactly 9 Chemotherapy items displayed in the list");
-				 } else {
-					 System.out.println("There are NOT exactly 9 Chemotherapy items displayed in the list. Actual count: " + items.size() + " :FAIL");
-					 utilityclassobject.gettest().log(Status.FAIL, "There are NOT exactly 9 Chemotherapy items displayed in the list. Actual count: " + items.size());
-				 }
-				 */
 				
-					
+				List<WebElement> chemotherapycolumns = gpb.getChemotherapyColmunsFromProductsMenu();
+
+				chemotherapyValues.clear();
+
+				for (WebElement element : chemotherapycolumns) {
+				    chemotherapyValues.add(element.getText().trim());
+				}
+				
+				if (paperShreddingValues.size() == chemotherapyValues.size()) {
+
+				    for (int i = 0; i < paperShreddingValues.size(); i++) {
+
+				        if (paperShreddingValues.get(i).equals(chemotherapyValues.get(i))) {
+				            System.out.println("Row " + (i + 1) + " : PASS");
+				            System.out.println("Paper Shredding: " + paperShreddingValues.get(i));
+				            System.out.println("Chemotherapy: " + chemotherapyValues.get(i));
+				            utilityclassobject.gettest().log(Status.PASS, "Row " + (i + 1) + " : PASS"
+				                    + " Paper Shredding: " + paperShreddingValues.get(i)
+				                    + " Chemotherapy: " + chemotherapyValues.get(i));
+				            
+				            System.out.println("Paper Shredding and Chemotherapy values are the same for row " + (i + 1) + " :PASS");
+				            utilityclassobject.gettest().log(Status.PASS, "Paper Shredding and Chemotherapy values are the same for row " + (i + 1));
+				            
+				            System.out.println("Paper Shredding value: " + paperShreddingValues.get(i	) + ", Chemotherapy value: " + chemotherapyValues.get(i));
+				            utilityclassobject.gettest().log(Status.INFO, "Paper Shredding value: " + paperShreddingValues.get(i) + ", Chemotherapy value: " + chemotherapyValues.get(i));
+				            	
+				        }
+				    }
+				}
+				else {
+				    System.out.println("FAIL: Paper Shredding and Chemotherapy element counts are different.");
+				    System.out.println("Paper Shredding count: " + paperShreddingValues.size());
+				    gpb.getPaperShreddingButtonFromProductsMenu().click();
+				    
+				}
+			}
+			
+			
+			
+			
+			
+			
+			
+			
+			
 				
 				
 			
@@ -3619,16 +3683,4 @@ public class Generator_priceBook_AllTC extends BaseClassForGEneratorContacts{
 }
 			
 			
-			
-
-			
-			
-			
-		
-			
-			
-		
-			
-			
-			  		
-
+			 

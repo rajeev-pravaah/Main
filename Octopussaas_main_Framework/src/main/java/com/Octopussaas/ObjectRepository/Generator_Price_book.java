@@ -956,6 +956,20 @@ public class Generator_Price_book {
 		return chemotherapycolmunsfromproductsmenu;
 	}
 	
+	@FindBy(xpath = "//button[text()='Paper Shredding']")
+	private WebElement papershreddingbuttonfromproductsmenu;
+	
+	public WebElement getPaperShreddingButtonFromProductsMenu() {
+		return papershreddingbuttonfromproductsmenu;
+	}
+	
+	@FindBy(xpath = "//div[@class='flex w-full items-start gap-2 text-xs font-semibold text-gray-700']/descendant::div")
+	private List<WebElement> papershreddingcolmunsfromproductsmenu;
+	
+	public List<WebElement> getPaperShreddingColmunsFromProductsMenu() {
+		return papershreddingcolmunsfromproductsmenu;
+	}
+	
 	
 	
 	

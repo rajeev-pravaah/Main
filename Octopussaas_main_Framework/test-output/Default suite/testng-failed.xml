@@ -6,18 +6,22 @@
       <class name="GeneratorPricBook.Generator_priceBook_AllTC">
         <methods>
           <include name="Ac"/>
-          <include name="TC_099VerifyLowStockAlertColumnispresentbesideOnhandColumn"/>
           <include name="Bc"/>
           <include name="TC_101VerifyBioHazardDisplay4ItemsIntheTable"/>
-          <include name="TC_103VerifyNonRCRAPharmaceuticalHas9Items"/>
           <include name="TC_102VerifyBiohazardColumnandSharpColmnareSame"/>
           <include name="TC_100VerifyEachContainerHasLowStock"/>
-          <include name="TC_106VerifyRCRAPharmaceuticalColumnandNonRCRAOtherColumnareSame"/>
-          <include name="TC_098VerifyOnhandValueDisplayRespectivrRemainigQuantities"/>
           <include name="Bm"/>
+          <include name="TC_109VerifyAbleTochangeContainerfromChemotherapytoPaperShreddingandDiplay8Items"/>
+          <include name="Am"/>
+          <include name="TC_099VerifyLowStockAlertColumnispresentbesideOnhandColumn"/>
+          <include name="TC_107VerifyChemotherapyHas9Items"/>
+          <include name="TC_103VerifyNonRCRAPharmaceuticalHas9Items"/>
+          <include name="TC_110VerifyPaperShreddingColumnandChemotherapyColumnareSame"/>
+          <include name="TC_106VerifyRCRAPharmaceuticalColumnandNonRCRAOtherColumnareSame"/>
+          <include name="TC_108VerifyChemotherapyColumnandRCRAOtherColumnareSame"/>
+          <include name="TC_098VerifyOnhandValueDisplayRespectivrRemainigQuantities"/>
           <include name="TC_104VerifyNonRCRAPharmaceuticalColumnandNonRCRAOtherColumnareSame"/>
           <include name="TC_105VerifyRCRAharmacceuticalHas9Items"/>
-          <include name="Am"/>
         </methods>
       </class> <!-- GeneratorPricBook.Generator_priceBook_AllTC -->
     </classes>
