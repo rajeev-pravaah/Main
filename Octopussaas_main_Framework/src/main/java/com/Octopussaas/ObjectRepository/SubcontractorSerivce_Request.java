@@ -69,6 +69,117 @@ public class SubcontractorSerivce_Request {
 	private WebElement scopeofwork;
 	@FindBy (xpath = "(//div[contains (text(),'Date/Time')])[1]")
 	private WebElement dateTime;
+	@FindBy (xpath = "(//div[contains (text(),'Status')])[1]")
+	private WebElement status;
+	@FindBy (xpath = "(//div[contains (text(),'Action')])[1]")
+	private WebElement active;
+	@FindBy (xpath = "//button[contains (text(),'Decline')]")
+	private WebElement decline;
+	@FindBy (xpath = "//button[contains (text(),'Accept')]")
+	private WebElement accept;
+	@FindBy (xpath = "(//div[@class='flex justify-between items-center']/..)[1]")
+	private WebElement transporterPopup;
+	@FindBy (xpath = "(//button[contains (text(),'Keep Request')])[1]")
+	private WebElement keeprequestButton;
+	@FindBy (xpath = "//h1[contains (text(),'Outgoing SSR')]")
+	private WebElement outgoingSSR;
+	@FindBy (xpath = "(//h6[@class='text-nowrap text-sm font-normal text-cardTextGray '])[2]")
+	private WebElement request;
+	@FindBy (xpath = "//span[contains(text(),'Subcontractor')]/ancestor::button")
+	private WebElement subcontractor;
+	@FindBy (xpath = "(//div[@data-testid='multiselect-dropdown'])[4]")
+	private WebElement outgoingStatusDrp;
+	@FindBy (xpath = "(//button[@class='px-2 text-primary text-nowrap hover:text-blue-900 text-sm'])[2]")
+	private WebElement outgoingFilter;
+	@FindBy (xpath = "//div[contains (text(),'Subcontractor Name')]")
+	private WebElement subcontractorName;
+	@FindBy (xpath = "(//div[contains (text(),'OCTO Number')])[2]")
+	private WebElement outgoingOctonumber;
+	@FindBy (xpath = "(//div[contains (text(),'Generator Name')])[2]")
+	private WebElement outgoingGeneratorname;
+	@FindBy (xpath = "(//div[contains (text(),'Service Address')])[2]")
+	private WebElement outgoingServiceAddress;
+	@FindBy (xpath = "(//div[contains (text(),'Service Type')])[2]")
+	private WebElement outgoingServiceType;
+	@FindBy (xpath = "(//div[contains (text(),'Service Frequency')])[2]")
+	private WebElement outgoingServiceFrequency;
+	@FindBy (xpath = "(//div[contains (text(),'Scope Of Work (SOW)')])[2]")
+	private WebElement outgoingScopeofwork;
+	
+	
+	
+
+	public WebElement getOutgoingScopeofwork() {
+		return outgoingScopeofwork;
+	}
+
+	public WebElement getOutgoingServiceFrequency() {
+		return outgoingServiceFrequency;
+	}
+
+	public WebElement getOutgoingServiceType() {
+		return outgoingServiceType;
+	}
+
+	public WebElement getOutgoingServiceAddress() {
+		return outgoingServiceAddress;
+	}
+
+	public WebElement getOutgoingGeneratorname() {
+		return outgoingGeneratorname;
+	}
+
+	public WebElement getOutgoingOctonumber() {
+		return outgoingOctonumber;
+	}
+
+	public WebElement getSubcontractorName() {
+		return subcontractorName;
+	}
+
+	public WebElement getOutgoingFilter() {
+		return outgoingFilter;
+	}
+
+	public WebElement getOutgoingStatusDrp() {
+		return outgoingStatusDrp;
+	}
+
+	public WebElement getSubcontractor() {
+		return subcontractor;
+	}
+
+	public WebElement getRequest() {
+		return request;
+	}
+
+	public WebElement getOutgoingSSR() {
+		return outgoingSSR;
+	}
+
+	public WebElement getKeeprequestButton() {
+		return keeprequestButton;
+	}
+
+	public WebElement getTransporterPopup() {
+		return transporterPopup;
+	}
+
+	public WebElement getAccept() {
+		return accept;
+	}
+
+	public WebElement getDecline() {
+		return decline;
+	}
+
+	public WebElement getActive() {
+		return active;
+	}
+
+	public WebElement getStatus() {
+		return status;
+	}
 
 	public WebElement getDateTime() {
 		return dateTime;
