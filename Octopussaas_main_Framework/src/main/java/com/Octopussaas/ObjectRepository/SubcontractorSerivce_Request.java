@@ -105,9 +105,20 @@ public class SubcontractorSerivce_Request {
 	private WebElement outgoingServiceFrequency;
 	@FindBy (xpath = "(//div[contains (text(),'Scope Of Work (SOW)')])[2]")
 	private WebElement outgoingScopeofwork;
+	@FindBy (xpath = "(//div[contains (text(),'Date/Time')])[2]")
+	private WebElement outgoingDateandTime;
+	@FindBy (xpath = "(//div[contains (text(),'Status')])[2]")
+	private WebElement outgoingStatus;
 	
 	
-	
+
+	public WebElement getOutgoingStatus() {
+		return outgoingStatus;
+	}
+
+	public WebElement getOutgoingDateandTime() {
+		return outgoingDateandTime;
+	}
 
 	public WebElement getOutgoingScopeofwork() {
 		return outgoingScopeofwork;

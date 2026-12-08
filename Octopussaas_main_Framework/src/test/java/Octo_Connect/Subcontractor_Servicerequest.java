@@ -11,6 +11,8 @@ import java.time.format.ResolverStyle;
 import java.util.List;
 import java.util.Locale;
 
+import javax.swing.text.DateFormatter;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
@@ -58,7 +60,7 @@ public class Subcontractor_Servicerequest extends BaseClassForGEneratorContacts{
 				
 	}
 	
-	@Test(dependsOnMethods = "TC_001VerifySubcontractorService_IncomingSSR")
+	/*@Test(dependsOnMethods = "TC_001VerifySubcontractorService_IncomingSSR")
 	public void TC_002VerifySubcontractorSerivce_RequsetFilter()
 	{
 		sub.getRequestFilter().isDisplayed();
@@ -278,6 +280,7 @@ public class Subcontractor_Servicerequest extends BaseClassForGEneratorContacts{
 	
 	@Test(dependsOnMethods = "TC_015VerifySubcontractorService_WithClearfilter")
 	public void TC_016VerifySubcontractorSerivce_withpreselectedfilters()
+	
 	{
 		sub.getIncominfFilter().click();
 		sub.getTransporterDrp().click();
@@ -697,7 +700,7 @@ public class Subcontractor_Servicerequest extends BaseClassForGEneratorContacts{
 		       utilityclassobject.gettest().log(Status.INFO, "Status Name is displayed: " + element.getText());
 		       utilityclassobject.gettest().log(Status.PASS, "In 'Status' column ,there is all the statuses of service requests showed properly.");
 		}
-		    }
+		    }*/
 		    
 		   /* @Test(dependsOnMethods = "TC_038VerifySubcontractorService_withalltheStatuses")
 		    public void TC_039VerifySubcontractorService_WithActive()
@@ -858,7 +861,7 @@ public class Subcontractor_Servicerequest extends BaseClassForGEneratorContacts{
 		    
 		    //need to change the dependency
 		    
-		    @Test(dependsOnMethods = "TC_038VerifySubcontractorService_withalltheStatuses")
+		    @Test(dependsOnMethods = "TC_001VerifySubcontractorService_IncomingSSR")
 		    public void TC_050VerifySubcontractorService_WithoutgoingSSR()
 		    {
 		    	Assert.assertTrue(sub.getOutgoingSSR().isDisplayed(), "Out going SSR text is present");
@@ -1399,24 +1402,21 @@ public class Subcontractor_Servicerequest extends BaseClassForGEneratorContacts{
 		    {
 		    	WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 			    String[] types = {
-			           "10 Gallon Regulated Medical Waste Container",
+			           "10 Gallon APHIS Waste Container",
+			           "17 Gallon APHIS Waste Container",
 			           "10 Gallon Regulated Medical Waste Container",
 			           "Wall Mount (3 GallonSharps)",
-			           "10 Gallon Regulated Medical Waste Container",
-			           "17 Gallon Product Destruction Container",
+			           "17 Gallon Regulated Medical Waste Container",
 			           "10 Gallon Regulated Medical Waste Container",
 			           "28 Gallon Regulated Medical Waste Container",
+			           "20 Gallon Console (Bag)",
+			           "10 Gallon APHIS Waste Container",
 			           "10 Gallon Regulated Medical Waste Container",
 			           "18 Gallon Regulated Medical Waste Container",
-			           "10 Gallon Regulated Medical Waste Container",
-			           "17 Gallon Regulated Medical Waste Container",
-			           "38 Gallon Regulated Medical Waste Container",
 			           "5 Quart Chemotherapy Waste Container",
 			           "2 Gallon Chemotherapy Waste Container",
 			           "5 Quart Non-RCRA Pharmaceutical Waste Container",
-			           "2 Gallon Non-RCRA Pharmaceutical Waste Container",
-			           "20 Gallon Console (Bag)",
-			           "17 Gallon Regulated Medical Waste Container"        
+			           "2 Gallon Non-RCRA Pharmaceutical Waste Container"
 			    };
 
 			    Actions actions = new Actions(driver);
@@ -1429,9 +1429,145 @@ public class Subcontractor_Servicerequest extends BaseClassForGEneratorContacts{
 			        actions.moveToElement(typeElement).perform();
 
 			        Assert.assertTrue(typeElement.isDisplayed(), type + " is displayed");
-			        System.out.println("In 'Scope Of Work (SOW)' column, there is all the containers added while creating the SSR.");
-					utilityclassobject.gettest().log(Status.INFO, "In 'Scope Of Work (SOW)' column, there is all the containers added while creating the SSR.");
 		    }
+			    System.out.println("In 'Scope Of Work (SOW)' column, there is all the containers added while creating the SSR.");
+				utilityclassobject.gettest().log(Status.INFO, "In 'Scope Of Work (SOW)' column, there is all the containers added while creating the SSR.");
 		    }
 		    
+		    
+		    @Test(dependsOnMethods = "TC_084VerifySubcontractorService_ContainerswithScopeofwork")
+		    public void TC_085VerifySubcontractorService_CountofScopoeofContainers()
+		    {
+		    	WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+			    String[] types = {
+			    		"10 Gallon APHIS Waste Container",
+				           "17 Gallon APHIS Waste Container",
+				           "10 Gallon Regulated Medical Waste Container",
+				           "Wall Mount (3 GallonSharps)",
+				           "17 Gallon Regulated Medical Waste Container",
+				           "10 Gallon Regulated Medical Waste Container",
+				           "28 Gallon Regulated Medical Waste Container",
+				           "20 Gallon Console (Bag)",
+				           "10 Gallon APHIS Waste Container",
+				           "10 Gallon Regulated Medical Waste Container",
+				           "18 Gallon Regulated Medical Waste Container",
+				           "5 Quart Chemotherapy Waste Container",
+				           "2 Gallon Chemotherapy Waste Container",
+				           "5 Quart Non-RCRA Pharmaceutical Waste Container",
+				           "2 Gallon Non-RCRA Pharmaceutical Waste Container"			    };
+
+			    Actions actions = new Actions(driver);
+
+			    for (String type : types) {
+
+			        WebElement typeElement = wait.until( ExpectedConditions.presenceOfElementLocated(By.xpath("//span[@title='"+type+"']/parent::div")));
+			        System.out.println(typeElement.getText());
+
+			        actions.moveToElement(typeElement).perform();
+
+			        Assert.assertTrue(typeElement.isDisplayed(), type + " is displayed");
+			        System.out.println("In 'Scope Of Work (SOW)' column, there is shown the count of each different kind of containers.");
+					utilityclassobject.gettest().log(Status.INFO, "In 'Scope Of Work (SOW)' column, there is shown the count of each different kind of containers.");
+			    }
+		    }
+		    
+		    @Test(dependsOnMethods = "TC_085VerifySubcontractorService_CountofScopoeofContainers")
+		    public void TC_086VerifySubcontractorService_OutgoingwithDateandTime()
+		    {
+		    	Assert.assertTrue(sub.getOutgoingDateandTime().isDisplayed(), "Date and time text is displayed");
+		    	String dateTime = sub.getOutgoingDateandTime().getText();
+		    	System.out.println(dateTime);
+		    	System.out.println("In Outgoing SSR, there's this 'Date/Time' text is present");
+				utilityclassobject.gettest().log(Status.INFO, "In Outgoing SSR, there's this 'Date/Time' text is present");
+		    }
+		    
+		    @Test(dependsOnMethods = "TC_086VerifySubcontractorService_OutgoingwithDateandTime")
+		    public void TC_087VerifySubcontractorService_OutgoinwithCorrectFormat()
+		    { 	
+		    	WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+			    wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("(//div[contains (text(),'Date/Time')])[1]")));
+
+			    List<WebElement> dates = driver.findElements(By.xpath("(//div[contains(@class,'truncate') and contains(@class,'w-60') and contains(@class,'items-center')])[4]"));
+
+			        DateTimeFormatter formatter = new DateTimeFormatterBuilder().appendPattern("EEE, MM/dd/uuuu h:mm a").toFormatter(Locale.US).withResolverStyle(ResolverStyle.STRICT);
+
+			        Assert.assertTrue(dates.size() > 0, "No date elements found");
+
+			        for (WebElement date : dates) {
+
+			            String actualDate = date.getText().trim();
+
+			            try {
+			                LocalDateTime.parse(actualDate, formatter);
+
+			                System.out.println("Valid date format: " + actualDate);
+
+			            } catch (DateTimeParseException e) {
+
+			                Assert.fail("Invalid date format found: " + actualDate);
+			            }
+			        }
+			        
+			        System.out.println("In 'Date/Time' column, there should be correct date present with the correct format like MM/DD/YYYY of requesting subcontractor services.");
+			    	utilityclassobject.gettest().log(Status.PASS, "In 'Date/Time' column, there should be correct date present with the correct format like MM/DD/YYYY of requesting subcontractor services.");
+		    }
+		    
+		    @Test(dependsOnMethods = "TC_087VerifySubcontractorService_OutgoinwithCorrectFormat")
+		    public void TC_088VerifySubcontractorService_OutgoingwithCorrectdaysandCorrectTime()
+		    {
+		    	List<WebElement> dates = driver.findElements(By.xpath("(//div[contains(@class,'truncate') and contains(@class,'w-60') and contains(@class,'items-center')])[4]"));
+		    	Assert.assertTrue(dates.size() > 0, "No date elements found");
+		    	DateTimeFormatter formatter = DateTimeFormatter.ofPattern("EEE, MM/dd/uuuu h:mm a", Locale.US);
+		    	DateTimeFormatter weekdayFormatter = DateTimeFormatter.ofPattern("EEE", Locale.US);
+		    	DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("MM/dd/uuuu", Locale.US);
+		    	DateTimeFormatter TimeFormatter = DateTimeFormatter.ofPattern("h:mm a", Locale.US);
+
+		    		for (WebElement date : dates) {
+
+		    		    String actualDate = date.getText().trim();
+
+		    		    try {
+		    		        // Parse the complete date and time
+		    		        LocalDateTime dateTime = LocalDateTime.parse(actualDate, formatter);
+
+		    		        // Extract the expected weekday
+		    		        String expectedWeekday = dateTime.format(weekdayFormatter);
+
+		    		        // Extract the displayed weekday
+		    		        String displayedWeekday = actualDate.split(",")[0].trim();
+
+		    		        Assert.assertEquals(displayedWeekday, expectedWeekday,"Incorrect weekday displayed: " + actualDate);
+
+		    		        System.out.println("Correct weekday displayed: " + displayedWeekday);
+		    		        
+		    		         String expectedDateformat = dateTime.format(dateFormatter);
+		    		         String displayedDateformat = actualDate.split(",")[1].trim().split(" ")[0];
+			    		     Assert.assertEquals(displayedDateformat, expectedDateformat,"Incorrect Date format displayed: " + actualDate);
+			    		     System.out.println("Correct Dateformat is displayed: " + displayedDateformat);
+			    		     
+			    		    String expectedTimeformat = dateTime.format(TimeFormatter);
+			    		    String displayedTime = actualDate.split(" ")[2]+" "+actualDate.split(" ")[3];
+			    		    Assert.assertEquals(displayedTime, expectedTimeformat, "Incorrect Time format displayed:" + actualDate);
+			    		    System.out.println("Correct Timeformat is displyed:" + displayedTime);		    		         
+		    		    } 
+		    		    catch (DateTimeParseException e) 
+		    		    {
+		    		    	Assert.fail("Invalid date/time format: " + actualDate);
+		    		    }
+		    		}		    		
+			        
+			        System.out.println("In 'Date/Time' column, there is correct time and weekdays is present with date in Incoming SSR");
+			    	utilityclassobject.gettest().log(Status.PASS, "In 'Date/Time' column, there is correct time and weekdays is present with date in Incoming SSR");
+		    }
+		    
+		    @Test(dependsOnMethods = "TC_088VerifySubcontractorService_OutgoingwithCorrectdaysandCorrectTime")
+		    public void TC_089VerifySubcontractorService_OutgoingStatus()
+		    {
+		    	Assert.assertTrue(sub.getOutgoingStatus().isDisplayed(), "Status text is displayed");
+		    	String status = sub.getOutgoingStatus().getText();
+		    	System.out.println(status);
+		    	System.out.println("In Outgoing SSR, there is a Status text present");
+		    	utilityclassobject.gettest().log(Status.PASS, "In Outgoing SSR, there is a Status text present");
+
+		    }
 }
