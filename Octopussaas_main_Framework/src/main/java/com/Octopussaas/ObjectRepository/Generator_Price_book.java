@@ -971,7 +971,240 @@ public class Generator_Price_book {
 	}
 	
 	
+	@FindBy(xpath = "//h3[text()='Settings']")
+	private WebElement setting;
 	
+	public WebElement getSettings() {
+		return setting;
+	}
+	
+	@FindBy(xpath = "//a[text()='Transporter Settings']")
+	private WebElement transportersettingmenu;
+	
+	public WebElement getTransporterSettingMenu() {
+		return transportersettingmenu;
+	}
+	
+	@FindBy(xpath = "//h1[text()='State Transit IDs']")
+	private WebElement statetransitidheader;
+	
+	public WebElement getStateTransitIDHeader() {
+		return statetransitidheader;
+	}
+	
+	@FindBy(xpath = "//h2[text()='Services Offered']")
+	private WebElement servicesofferedheader;
+	
+	public WebElement getServicesOfferedHeader() {
+		return servicesofferedheader;
+	}
+	
+	
+	@FindBy(xpath = "//div[@class='flex items-center mb-2 ']/descendant::div")
+	private List<WebElement> servicesofferedlist;
+	
+	public List<WebElement> getServicesOfferedList() {
+		return servicesofferedlist;
+	}
+	
+	@FindBy(xpath = "//span[@class='ml-2 text-cardTextGray ']")
+	private List<WebElement> servicesofferednamelist;
+	
+	public List<WebElement> getServicesOfferedNameList() {
+		return servicesofferednamelist;
+	}
+	
+	@FindBy(xpath = "(//button[text()='Confirm'])[2]")
+	private WebElement confirmbuttonfromconfirmationpopup;
+	
+	public WebElement getConfirmButtonFromConfirmationPopup() {
+		return confirmbuttonfromconfirmationpopup;
+	}
+	
+	@FindBy(xpath = "//button[text()='Custom Items']")
+	private WebElement customitemsbutton;
+	
+	public WebElement getCustomItemsButton() {
+		return customitemsbutton;
+	}
+	
+	
+	@FindBy(xpath = "(//input[@type='text'])[3]")
+	private WebElement customitemdescriptionfield;
+
+	public WebElement getCustomItemDescriptionField() {
+		return customitemdescriptionfield;
+	}
+	
+	@FindBy(xpath = "//div[text()='Custom item data saved successfully!']")
+	private WebElement customitemdatasavedmessage;
+	
+	public WebElement getCustomItemDataSavedMessage() {
+		return customitemdatasavedmessage;
+	}
+	
+	@FindBy(xpath = "//div[@class=\"flex w-full items-start gap-1 text-xs font-semibold text-gray-700\"]/descendant::div")
+	private List<WebElement> customitemcolumns;
+	
+	public List<WebElement> getCustomItemColumns() {
+		return customitemcolumns;
+	}
+	
+	@FindBy(xpath = "//h3[text()='Flat Monthly Charge Settings']")
+	private WebElement flatmonthlychargesettingsheader;
+	
+	public WebElement getFlatMonthlyChargeSettingsHeader() {
+		return flatmonthlychargesettingsheader;
+	}
+	
+	@FindBy(xpath = "//input[@placeholder='Enter flat monthly charge amount']")
+	private WebElement flatmonthlyvaluefield;
+	
+	public WebElement getFlatMonthlyValueField() {
+		return flatmonthlyvaluefield;
+	}
+	
+	@FindBy(xpath = "//p[text()='This amount will be charged as a flat monthly fee for this price book.']")
+	private WebElement flatmonthlysmallnotification;
+
+	public WebElement getFlatMonthlySmallNotification() {
+		return flatmonthlysmallnotification;
+	}
+	
+	@FindBy(xpath = "//button[text()='Change To Flat Monthly Billing']")
+	private WebElement changeToflatmonthlybillingbuttonfromflatmonthlychargesettings;
+	
+	public WebElement getChangeToFlatMonthlyBillingButtonFromFlatMonthlyChargeSettings() {
+		return changeToflatmonthlybillingbuttonfromflatmonthlychargesettings;
+	}
+	
+	@FindBy(xpath = "//button[text()='Yes Change Billing Type']")
+	private WebElement yeschangebillingtyppebutton;
+	
+	public WebElement getYesChangeBillingTypeButton() {
+		return yeschangebillingtyppebutton;
+	}
+	
+	
+	@FindBy(xpath = "//button[text()='Remove From Flat Monthly Charge']")
+	private WebElement removefromflatmonthlychargebuttonfromflatmonthlychargesettings;
+	
+	public WebElement getRemoveFromFlatMonthlyChargeButtonFromFlatMonthlyChargeSettings() {
+		return removefromflatmonthlychargebuttonfromflatmonthlychargesettings;
+	}
+	
+	@FindBy(xpath = "//button[text()='Confirm']")
+	private WebElement confirmbuttonafterremovingfromflatmonthlycharge;
+	
+	public WebElement getConfirmButtonAfterRemovingFromFlatMonthlyCharge() {
+		return confirmbuttonafterremovingfromflatmonthlycharge;
+	}
+	
+	@FindBy(xpath = "//button[text()='Generator Fees']")
+	private WebElement generatorfeesbutton;
+	
+	public WebElement getGeneratorFeesButton() {
+		return generatorfeesbutton;
+	}
+	
+	@FindBy(xpath = "//h3[text()='Generator Fees']")
+	private WebElement generatorfeesheader;
+	
+	public WebElement getGeneratorFeesHeader() {
+		return generatorfeesheader;
+	}
+	
+	@FindBy(xpath = "//p[text()='Review and manage generator-specific fee overrides from the billing fee settings panel.']")
+	private WebElement generatorfeesdescription;
+	
+	public WebElement getGeneratorFeesDescription() {
+		return generatorfeesdescription;
+	}
+	
+	@FindBy(xpath = "//h6[@class='font-medium py-2 text-lg border-b border-[#CCCCCC]']")
+	private WebElement generatorfeessubheader;
+	
+	public WebElement getGeneratorFeesSubHeader() {
+		return generatorfeessubheader;
+	}
+	
+	@FindBy(xpath = "//button[text()='Yes Change Billing Type']")
+	private WebElement yeschangebillingtypebuttob;
+	
+	public WebElement getYeschangeBillingTypeButton() {
+		return yeschangebillingtypebuttob;
+	}
+	
+	@FindBy(xpath = "//h3[text()='Late Fees']")
+	private WebElement latefeesubmenu;
+	
+	public WebElement getLateFeeSubMenu() {
+		return latefeesubmenu;
+	}
+	
+	@FindBy(xpath = "//span[@class='ml-2 text-sm']")
+	private List<WebElement> latefeeradiobuttonnames;
+	
+	public List<WebElement> getLateFeeRadioButtonNames() {
+		return latefeeradiobuttonnames;
+	}
+	
+	
+	@FindBy(xpath = "//span[@class=\"ml-2 text-sm\"]/../div")
+	private List<WebElement> latefeeradiobuttons;
+	
+	public List<WebElement> getLateFeeRadioButtons() {
+		return latefeeradiobuttons;
+	}
+	
+	@FindBy(xpath = "//div[@class='p-4 bg-gray-50 rounded-md border border-gray-200']")
+	private WebElement latefeesettingsdescription;
+	
+	public WebElement getLateFeeSettingsDescription() {
+		return latefeesettingsdescription;
+	}
+	
+	@FindBy(xpath = "//a[text()='Fee Settings']")
+	private WebElement feesettingsmenu;
+	
+	public WebElement getFeeSettingsMenu() {
+		return feesettingsmenu;
+	}
+	
+	@FindBy(xpath = "//h2[text()='Late Fees']/../descendant::button")
+	private WebElement latefeesettingstogglebtn;
+	
+	public WebElement getLateFeeSettingsToggleBtn() {
+		return latefeesettingstogglebtn;
+	}
+	
+	@FindBy(id ="confirm-btn")
+	private WebElement confirmbuttonfromlatefeesettingspopup;
+
+	public WebElement getConfirmButtonFromLateFeeSettingsPopup() {
+		return confirmbuttonfromlatefeesettingspopup;
+	}
+	
+	@FindBy(xpath = "//div[@class='flex items-center mb-2']")
+	private List<WebElement> latefeesdefaultettingslist;
+	
+	public List<WebElement> getLateFeesDefaultSettingsList() {
+		return latefeesdefaultettingslist;
+	}
+	
+	@FindBy(xpath = "//div[@class='space-y-2']/descendant::span")
+	private List<WebElement> latefeescutmtypesettingslist;
+	
+	public List<WebElement> getLateFeesCutmTypeSettingsList() {
+		return latefeescutmtypesettingslist;
+	}
+	
+	@FindBy(xpath = "//span[normalize-space()='Flat fee' or normalize-space()='Percentage of remaining balance']/parent::div/div")
+	private List<WebElement> latefeescustomtypesradiobuttons;
+	
+	public List<WebElement> getLateFeesCustomTypesRadioButtons() {
+		return latefeescustomtypesradiobuttons;
+	}
 	
 	
 	

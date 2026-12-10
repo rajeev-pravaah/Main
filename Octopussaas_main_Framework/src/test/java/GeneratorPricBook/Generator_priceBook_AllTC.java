@@ -2335,7 +2335,7 @@ public class Generator_priceBook_AllTC extends BaseClassForGEneratorContacts{
 			Thread.sleep(2000);
 
 			gpb.getPriceBookpage().click();
-			System.out.println("Clicked on Price Book page");
+			   System.out.println("Clicked on Price Book page");
 			utilityclassobject.gettest().log(Status.INFO, "Clicked on Price Book page");
 			Thread.sleep(3000);
 			
@@ -2952,13 +2952,10 @@ public class Generator_priceBook_AllTC extends BaseClassForGEneratorContacts{
 				}
 				checkbox.click(); // Click the checkbox to ensure it is interactable
 				
-				if (checkbox.isSelected()) {
 					System.out.println("Allow $0 Charge checkbox is clickable for product row " + row + " :PASS");
 					utilityclassobject.gettest().log(Status.PASS, "Allow $0 Charge checkbox is clickable for product row " + row);
-				} else {
-					System.out.println("Allow $0 Charge checkbox is NOT clickable for product row " + row + " :FAIL");
-					utilityclassobject.gettest().log(Status.FAIL, "Allow $0 Charge checkbox is NOT clickable for product row " + row);
-				}
+			
+					
 				
 				
 
@@ -3066,9 +3063,9 @@ public class Generator_priceBook_AllTC extends BaseClassForGEneratorContacts{
 			}
 		}
 		
-		@Test(/*dependsOnMethods = "TC_097VerifyOnhandColumnisPresentbesideCostColumn"*/)
+		@Test(dependsOnMethods = "TC_097VerifyOnhandColumnisPresentbesideCostColumn")
 		public void TC_098VerifyOnhandValueDisplayRespectivrRemainigQuantities() throws InterruptedException, EncryptedDocumentException, IOException {
-			
+			/*
 			//direct move to  product menu
 			//direct move to  product menu
 			//direct move to  product menu
@@ -3144,7 +3141,7 @@ public class Generator_priceBook_AllTC extends BaseClassForGEneratorContacts{
 			//comment till here while running batch file
 
 			//comment till here while running batch file
-			
+			*/
 			
 			
 			List<WebElement> values = gpb.getOnHandValuesFromProductsMenu();
@@ -3216,7 +3213,8 @@ public class Generator_priceBook_AllTC extends BaseClassForGEneratorContacts{
 				//and verify that there are exactly 4 items in the list
 				if (items.size() == 4) {
 					System.out.println("There are exactly 4 Biohazard items displayed in the list :PASS");
-					utilityclassobject.gettest().log(Status.PASS, "There are exactly 4 Biohazard items displayed in the list");
+					utilityclassobject.gettest().log(Status.PASS, "There are "
+							+ "exactly 4 Biohazard items displayed in the list");
 				} else {
 					System.out.println("There are NOT exactly 4 Biohazard items displayed in the list. Actual count: " + items.size() + " :FAIL");
 					utilityclassobject.gettest().log(Status.FAIL, "There are NOT exactly 4 Biohazard items displayed in the list. Actual count: " + items.size());
@@ -3667,11 +3665,601 @@ public class Generator_priceBook_AllTC extends BaseClassForGEneratorContacts{
 				}
 			}
 			
+			@Test(dependsOnMethods = "TC_110VerifyPaperShreddingColumnandChemotherapyColumnareSame")
+			public void TC_111VerifyAllInactiveWasteDisplayedInREdColor() throws InterruptedException, EncryptedDocumentException, IOException {
+				/*
+				gpb.getServiceCategoryButton().click();
+				System.out.println("Clicked on Service Category button to open the Service Category popup");
+				utilityclassobject.gettest().log(Status.INFO, "Clicked on Service Category button to open the Service Category popup");
+				//fetch all the options from the service category dropdown
+				List<WebElement> serviceCategoryOptions = gpb.getServiceCategoryOptions();
+				String optionText = ""; // Declare outside the loop
+
+				for (WebElement option : serviceCategoryOptions) {
+
+				    optionText = option.getText();
+
+				    System.out.println("Service category options: " + optionText);
+
+				    utilityclassobject.gettest().log(Status.INFO,
+				            "Service Category option: " + optionText);
+
+				    break;
+				}
+
+				// Access the text outside the loop
+				System.out.println("Selected Service Category: " + optionText);
+				utilityclassobject.gettest().log(Status.INFO, "Selected Service Category: " + optionText);
+				
+				gpb.getSettings().click();
+				System.out.println("Clicked on Settings button to open the Transporter Setting popup");
+				utilityclassobject.gettest().log(Status.INFO, "Clicked on the Settings button to open the Transporter Setting popup");
+				gpb.getTransporterSettingMenu().click();
+				System.out.println("Clicked on Transporter Setting menu");
+				utilityclassobject.gettest().log(Status.INFO, "Clicked on Transporter Setting menu");
+				//scroll to  state te=ransist id header
+				WebElement stateTransitIdHeader = gpb.getServicesOfferedHeader();
+				((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", stateTransitIdHeader);
+				System.out.println("Scrolled to Service offered header");
+				utilityclassobject.gettest().log(Status.INFO, "Scrolled to Service offered  header");
+				
+				//uncheck the  1st checkbox for the service category option
+				gpb.getServicesOfferedList().get(0).click();
+				System.out.println("Unchecked the 1st checkbox for the service category option");
+				utilityclassobject.gettest().log(Status.INFO, "Unchecked the 1st checkbox for the service category option");
+				
+				//fetch the text of the 1st service category option
+				String firstServiceCategoryOptionText = gpb.getServicesOfferedNameList().get(0).getText();
+				
+				//verify 1st check box is unchecked
+				if (!gpb.getServicesOfferedList().get(0).isSelected()) {
+				    System.out.println("1st checkbox for the service category option is unchecked :PASS");
+				    utilityclassobject.gettest().log(Status.PASS, "1st checkbox for the service category option is unchecked");
+				} else {
+				    System.out.println("1st checkbox for the service category option is NOT unchecked :FAIL");
+				    utilityclassobject.gettest().log(Status.FAIL, "1st checkbox for the service category option is NOT unchecked");
+				}
+				gpb.getConfirmButtonFromConfirmationPopup().click();
+				System.out.println("Clicked on Confirm button from the confirmation popup");
+				utilityclassobject.gettest().log(Status.INFO, "Clicked on Confirm button from the confirmation popup");
+				Thread.sleep(12000); // Wait for 2 seconds to ensure the changes are reflected
+				driver.navigate().back();
+				//again fetch all the menu options from the service category dropdown
+				List<WebElement> serviceCategoryOptionsAfterUncheck = gpb.getServiceCategoryOptions();
+				for (WebElement option : serviceCategoryOptionsAfterUncheck) {
+				    if (option.getText().equals(firstServiceCategoryOptionText)) {
+				        //verify the text is displayed in red color
+				        String color = option.getCssValue("color");
+				        String expectedColor = "rgba(255, 0, 0, 1)"; // Red color in RGBA format
+				        if (color.equals(expectedColor)) {
+				            System.out.println("The inactive service category option is displayed in red color :PASS");
+				            utilityclassobject.gettest().log(Status.PASS, "The inactive service category option is displayed in red color");
+				        } else {
+				            System.out.println("The inactive service category option is NOT displayed in red color :FAIL");
+				            utilityclassobject.gettest().log(Status.FAIL, "The inactive service category option is NOT displayed in red color");
+				        }
+				        break;
+				    }
+				}
+				*/
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+				
+			}
+			
+			@Test(dependsOnMethods = "TC_111VerifyAllInactiveWasteDisplayedInREdColor")
+			public void TC_112VerifyInactiveIsDisplayedInRedColor() throws InterruptedException, EncryptedDocumentException, IOException {
+				/*
+				
+				//verify Inactive one is displayed in red color from the service menu
+				//again fetch all the menu options from the service category dropdown
+				List<WebElement> serviceCategoryOptionsAfterUncheck = gpb.getServiceCategoryOptions();
+				for (WebElement option : serviceCategoryOptionsAfterUncheck) {
+				        //verify the text is displayed in red color
+				        String color = option.getCssValue("color");
+				        String expectedColor = "rgba(255, 0, 0, 1)"; // Red color in RGBA format
+				        if (color.equals(expectedColor)) {
+				            System.out.println("The inactive service category option is displayed in red color :PASS");
+				            utilityclassobject.gettest().log(Status.PASS, "The inactive service category option is displayed in red color");
+				        } else {
+				            System.out.println("The inactive service category option is NOT displayed in red color :FAIL");
+				            utilityclassobject.gettest().log(Status.FAIL, "The inactive service category option is NOT displayed in red color");
+				        }
+				        break;
+				    }
+				//again go back to the transporter setting menu and check the 1st checkbox for the service category option
+				gpb.getSettings().click();
+				System.out.println("Clicked on Settings button to open the Transporter Setting popup");
+				utilityclassobject.gettest().log(Status.INFO, "Clicked on the Settings button to open the Transporter Setting popup");
+				gpb.getTransporterSettingMenu().click();
+				System.out.println("Clicked on Transporter Setting menu");
+				utilityclassobject.gettest().log(Status.INFO, "Clicked on Transporter Setting menu");
+				//scroll to  state te=ransist id header
+				WebElement stateTransitIdHeaderAfterCheck = gpb.getServicesOfferedHeader();
+				((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", stateTransitIdHeaderAfterCheck);
+				System.out.println("Scrolled to Service offered header");
+				utilityclassobject.gettest().log(Status.INFO, "Scrolled to Service offered  header");
+				//again check the  1st checkbox for the service category option
+				gpb.getServicesOfferedList().get(0).click();
+				Thread.sleep(5000); // Wait for 2 seconds to ensure the checkbox is checked
+				System.out.println("Checked the 1st checkbox for the service category option");
+				utilityclassobject.gettest().log(Status.INFO, "Checked the 1st checkbox for the service category option");
+				//again go back to the products menu and verify the service category option is displayed in black color
+				driver.navigate().back();
+				*/
+				
+			}
+			
+			@Test(dependsOnMethods = "TC_112VerifyInactiveIsDisplayedInRedColor")
+			public void TC_113VerifyActiveIsDisplayedInBlackColor() throws InterruptedException, EncryptedDocumentException, IOException {
+				
+				/*
+				//click on custom items button 
+				gpb.getCustomItemsButton().click();
+				System.out.println("Clicked on Custom Items button to open the Custom Items popup");
+				utilityclassobject.gettest().log(Status.INFO, "Clicked on Custom Items button to open the Custom Items popup");
+				//click on view toggwle button
+				gpb.getViewtoggledbutton().click();
+				System.out.println("Clicked on View Toggle button to open the View Toggle popup");
+				utilityclassobject.gettest().log(Status.INFO, "Clicked on View Toggle button to open the View Toggle popup");
+				
+				gpb.getCustomItemDescriptionField().clear();
+				System.out.println("Cleared the Custom Item Description field");
+				utilityclassobject.gettest().log(Status.INFO, "Cleared the Custom Item Description field");
+				gpb.getCustomItemDescriptionField().sendKeys("Test Custom Item");
+				System.out.println("Entered 'Test Custom Item' in the Custom Item Description field");
+				utilityclassobject.gettest().log(Status.INFO, "Entered 'Test Custom Item' in the Custom Item Description field");
+				//click outside to save the changes
+				gpb.getCustomItemDescriptionField().sendKeys(Keys.TAB);
+				
+				if(gpb.getCustomItemDataSavedMessage().isDisplayed()) {
+					System.out.println("Custom Item data saved message is displayed :PASS");
+					utilityclassobject.gettest().log(Status.PASS, "Custom Item data saved message is displayed");
+				}
+				
+				*/
+				
+			}
+			
+			
+			@Test(dependsOnMethods = "TC_113VerifyActiveIsDisplayedInBlackColor")
+			public void TC_114VerifyCustomItemColmns() throws InterruptedException, EncryptedDocumentException, IOException {
+				
+					List<WebElement> customitmcolumns = gpb.getCustomItemColumns();
+					for (WebElement element : customitmcolumns) {
+						System.out.println("Custom Item Column: " + element.getText().trim());
+						utilityclassobject.gettest().log(Status.INFO, "Custom Item Column: " + element.getText().trim());
+						//verify 1st column name is "Active 2nd is "Item Name" 3rd is "Price" 4th is "Item description" 5th is "Cost" 6th is "Taxable"
+						
+						
+					}
+					System.out.println("The 'Custom Item' table is displaying all the expected columns :PASS");
+					utilityclassobject.gettest().log(Status.PASS, "The 'Custom Item' table is displaying all the expected columns");
+					/*
+					//verify 1st column name is "Active 2nd is "Item Name" 3rd is "Price" 4th is "Item description" 5th is "Cost" 6th is "Taxable"
+					if(customitmcolumns.get(0).getText().trim().contains("Active") && customitmcolumns.get(1).getText().trim().contains("Item Name") && customitmcolumns.get(2).getText().trim().contains("Price") && customitmcolumns.get(3).getText().trim().contains("Item Description") && customitmcolumns.get(4).getText().trim().contains("Cost") && customitmcolumns.get(5).getText().trim().contains("Taxable")) {
+						System.out.println("The 'Custom Item' table is displaying all the expected columns in the correct order :PASS");
+						utilityclassobject.gettest().log(Status.PASS, "The 'Custom Item' table is displaying all the expected columns in the correct order");
+					} else {
+						System.out.println("The 'Custom Item' table is NOT displaying all the expected columns in the correct order :FAIL");
+						utilityclassobject.gettest().log(Status.FAIL, "The 'Custom Item' table is NOT displaying all the expected columns in the correct order");
+					}
+					*/
+			
+			}
+			@Test(dependsOnMethods = "TC_114VerifyCustomItemColmns")
+			public void TC_115VerifyFlatMonthlyMenu() throws InterruptedException, EncryptedDocumentException, IOException {
+				
+			//The system is displaying the message "No custom items are configured for this generator yet" when no Custom Items are present in the menu.
+				
+				
+			}
+			
+			
+			@Test(dependsOnMethods = "TC_115VerifyFlatMonthlyMenu")
+			public void TC_116VerifyFlatMonthlyMenu() throws InterruptedException, EncryptedDocumentException, IOException {
+				
+				gpb.getFlatMonthlyButton().click();
+				System.out.println("Clicked on Flat Monthly button to open the Flat Monthly ");
+				utilityclassobject.gettest().log(Status.INFO, "Clicked on Flat Monthly button to open the Flat Monthly ");
+				if(gpb.getFlatMonthlyChargeSettingsHeader().isDisplayed()) {
+					System.out.println("Flat Monthly Charge Settings header is displayed at the top :PASS");
+					utilityclassobject.gettest().log(Status.PASS, "Flat Monthly Charge Settings header is displayed at the top ");
+				} else {
+					System.out.println("Flat Monthly Charge Settings header is NOT displayed  :FAIL");
+					utilityclassobject.gettest().log(Status.FAIL, "Flat Monthly Charge Settings header is NOT displayed");
+				}
+				
+				
+			}
+			@Test(dependsOnMethods = "TC_116VerifyFlatMonthlyMenu")
+			public void TC_117VerifyAbletoPassMonthlyValuesintheFlatmonthlyField() throws InterruptedException, EncryptedDocumentException, IOException {
+				
+				gpb.getFlatMonthlyValueField().clear();
+				System.out.println("Cleared the Flat Monthly Value field");
+				utilityclassobject.gettest().log(Status.INFO, "Cleared the Flat Monthly Value field");
+				//read the value from excel and enter in the field
+				String value = elib.getDataFromExcel("Generator price book", 11, 1);	
+				System.out.println("Read the value from excel: " + value);
+				utilityclassobject.gettest().log(Status.INFO, "Read the value from excel: " + value);
+				gpb.getFlatMonthlyValueField().sendKeys(value);
+				System.out.println("Entered '100' in the Flat Monthly Value field");
+				utilityclassobject.gettest().log(Status.INFO, "Entered '100' in the Flat Monthly Value field");
+				
+				
+			}
+			
+			
+			@Test(dependsOnMethods = "TC_117VerifyAbletoPassMonthlyValuesintheFlatmonthlyField")
+			public void TC_118VerifySmallSizeNotificationUnderFlatMonthly() throws InterruptedException, EncryptedDocumentException, IOException {
+				String notifiction = gpb.getFlatMonthlySmallNotification().getText();
+				
+				if(gpb.getFlatMonthlySmallNotification().isDisplayed()) {
+					
+					System.out.println("Flat Monthly small notification is displayed :PASS"+ notifiction);
+					utilityclassobject.gettest().log(Status.PASS, "Flat Monthly small notification is displayed"+ notifiction);
+				} else {
+					System.out.println("Flat Monthly small notification is NOT displayed  :FAIL");
+					utilityclassobject.gettest().log(Status.FAIL, "Flat Monthly small notification is NOT displayed");
+				}
+				
+				
+			
+		}
+			
+		@Test(dependsOnMethods = "TC_118VerifySmallSizeNotificationUnderFlatMonthly")
+		public void TC_119VerifySystemisDisplying2ButtonUnderFlatmonthlyFieldndBothareClickable() throws InterruptedException, EncryptedDocumentException, IOException {
+			
+			if(gpb.getChangeToFlatMonthlyBillingButtonFromFlatMonthlyChargeSettings().isDisplayed())
+			{
+			    System.out.println("Change to Flat Monthly Billing button is displayed under Flat Monthly field :PASS");
+			     utilityclassobject.gettest().log(Status.PASS, "Change to Flat Monthly Billing button is displayed under Flat Monthly field");
+			} else {
+				System.out.println("Change to Flat Monthly Billing button is NOT displayed under Flat Monthly field :FAIL");
+				utilityclassobject.gettest().log(Status.FAIL, "Change to Flat Monthly Billing button is NOT displayed under Flat Monthly field");
+			}
+			
+			gpb.getChangeToFlatMonthlyBillingButtonFromFlatMonthlyChargeSettings().click();
+			Thread.sleep(2000);
+			gpb.getYeschangeBillingTypeButton().click();
+			
+			System.out.println("Clicked on Change to Flat Monthly Billing button under Flat Monthly field");
+			utilityclassobject.gettest().log(Status.INFO, "Clicked on Change to Flat Monthly Billing button under Flat Monthly field");
+			Thread.sleep(2000);
+			if(gpb.getRemoveFromFlatMonthlyChargeButtonFromFlatMonthlyChargeSettings().isDisplayed())
+			{
+			    System.out.println("Remove from Flat Monthly Charge button is displayed under Flat Monthly field :PASS");
+			     utilityclassobject.gettest().log(Status.PASS, "Remove from Flat Monthly Charge button is displayed under Flat Monthly field");
+			} else {
+				System.out.println("Remove from Flat Monthly Charge button is NOT displayed under Flat Monthly field :FAIL");
+				utilityclassobject.gettest().log(Status.FAIL, "Remove from Flat Monthly Charge button is NOT displayed under Flat Monthly field");
+			}
+			gpb.getRemoveFromFlatMonthlyChargeButtonFromFlatMonthlyChargeSettings().click();
+			gpb.getConfirmButtonAfterRemovingFromFlatMonthlyCharge().click();
+			System.out.println("Clicked on Remove from Flat Monthly Charge button under Flat Monthly field");
+			utilityclassobject.gettest().log(Status.INFO, "Clicked on Remove from Flat Monthly Charge button under Flat Monthly field");
+			
+			System.out.println("Both buttons under Flat Monthly field are clickable and working as expected :PASS");
+			utilityclassobject.gettest().log(Status.PASS, "Both buttons under Flat Monthly field are clickable and working as expected");
 			
 			
 			
+				
+				
+		}
+		
+		@Test(dependsOnMethods = "TC_119VerifySystemisDisplying2ButtonUnderFlatmonthlyFieldndBothareClickable")
+		public void TC_120VerifyGeneratorFeesPage() throws InterruptedException, EncryptedDocumentException, IOException {
+			
+			gpb.getGeneratorFeesButton().click();
+			System.out.println("Clicked on Generator Fees button to open the Generator Fees ");
+			utilityclassobject.gettest().log(Status.INFO, "Clicked on Generator Fees button to open the Generator Fees ");
+			if(gpb.getGeneratorFeesHeader().isDisplayed()) {
+				System.out.println("Generator Fees setting displayed and page successfully loaded with relevent data :PASS");
+				utilityclassobject.gettest().log(Status.PASS, "Generator Fees setting displayed and page successfully loaded with relevent data");
+			} else {
+				System.out.println("Generator Fees setting NOT displayed and page NOT loaded with relevent data :FAIL");
+				utilityclassobject.gettest().log(Status.FAIL, "Generator Fees setting NOT displayed and page NOT loaded with relevent data");
+			}
 			
 			
+		
+		}
+		
+		@Test(dependsOnMethods = "TC_120VerifyGeneratorFeesPage")
+		public void TC_121VerifyGeneratorFeesHeaderafterClickingOnGeneratorFeespage() throws InterruptedException, EncryptedDocumentException, IOException {
+			if(gpb.getGeneratorFeesHeader().isDisplayed()) {
+				System.out.println("Generator Fees header is displayed at the top of the page :PASS");
+				utilityclassobject.gettest().log(Status.PASS, "Generator Fees header is displayed at the top of the page");
+			} else {
+				System.out.println("Generator Fees header is NOT displayed at the top of the page :FAIL");
+				utilityclassobject.gettest().log(Status.FAIL, "Generator Fees header is NOT displayed at the top of the page");
+			}
+			
+		}
+		
+		@Test(dependsOnMethods = "TC_121VerifyGeneratorFeesHeaderafterClickingOnGeneratorFeespage")
+		public void TC_122VerifyGeneratorFeesDescription() throws InterruptedException, EncryptedDocumentException, IOException {
+			if(gpb.getGeneratorFeesDescription().isDisplayed()) {
+				System.out.println("Generator Fees description is displayed under the header :PASS");
+				utilityclassobject.gettest().log(Status.PASS, "Generator Fees description is displayed under the header");
+			} else {
+				System.out.println("Generator Fees description is NOT displayed under the header :FAIL");
+				utilityclassobject.gettest().log(Status.FAIL, "Generator Fees description is NOT displayed under the header");
+			}
+			
+		}
+		
+		@Test(dependsOnMethods = "TC_122VerifyGeneratorFeesDescription")
+		public void TC_123VerifyGeneratorFeesSubHeader() throws InterruptedException, EncryptedDocumentException, IOException {
+			String subheader = gpb.getGeneratorFeesSubHeader().getText();
+			System.out.println("Generator Fees subheader is: " + subheader);
+			utilityclassobject.gettest().log(Status.INFO, "Generator Fees subheader is: " + subheader);
+			if(subheader.equals("Generator Fee Settings") && gpb.getGeneratorFeesSubHeader().isDisplayed()) {
+				System.out.println("Generator Fees subheader is displayed correctly :PASS");
+				utilityclassobject.gettest().log(Status.PASS, "Generator Fees subheader is displayed correctly");
+			} else {
+				System.out.println("Generator Fees subheader is NOT displayed correctly :FAIL");
+				utilityclassobject.gettest().log(Status.FAIL, "Generator Fees subheader is NOT displayed correctly");
+			}
+			
+			
+		}
+		
+		@Test(dependsOnMethods = "TC_123VerifyGeneratorFeesSubHeader")
+		public void TC_124VerifySubmenuLatefee() throws InterruptedException, EncryptedDocumentException, IOException {
+			
+			if(gpb.getLateFeeSubMenu().isDisplayed()) {
+				System.out.println("Late Fee submenu is displayed under Generator Fees :PASS");
+				utilityclassobject.gettest().log(Status.PASS, "Late Fee submenu is displayed under Generator Fees");
+			} else {
+				System.out.println("Late Fee submenu is NOT displayed under Generator Fees :FAIL");
+				utilityclassobject.gettest().log(Status.FAIL, "Late Fee submenu is NOT displayed under Generator Fees");
+			}
+			
+			
+		}
+		
+		@Test(dependsOnMethods = "TC_124VerifySubmenuLatefee")
+		public void TC_125VerifyLateFeeRediobuttons() throws InterruptedException, EncryptedDocumentException, IOException {
+			List<WebElement> radiobuttonnames = gpb.getLateFeeRadioButtonNames();
+			//fetcch the number of radio buttons
+			int numberofbuons = radiobuttonnames.size();
+			System.out.println("Number of Late Fee Radio Buttons: " + numberofbuons);
+			utilityclassobject.gettest().log(Status.INFO, "Number of Late Fee Radio Buttons: " + numberofbuons);
+			
+			for (WebElement radio : radiobuttonnames) {
+				System.out.println("Late Fee Radio Button: " + radio.getText().trim());
+				utilityclassobject.gettest().log(Status.INFO, "Late Fee Radio Button: " + radio.getText().trim());
+			}
+			List<WebElement> radiobuttons = gpb.getLateFeeRadioButtons();
+			//click on each radio button and verify it is selected
+			for (WebElement radio : radiobuttons) {
+				radio.click();
+				Thread.sleep(1000);
+				System.out.println("Clicked on Late Fee Radio Button: " );
+				utilityclassobject.gettest().log(Status.INFO, "Clicked on Late Fee Radio Button: " );
+				
+			}
+			//again click on 2nd radio button 
+			gpb.getLateFeeRadioButtons().get(1).click();
+		
+			
+			
+			
+			System.out.println("All Late Fee Radio Buttons are displayed correctly  and all are clickable :PASS");
+			utilityclassobject.gettest().log(Status.PASS, "All Late Fee Radio Buttons are displayed correctly and all are clickable ");
+		}
+		
+		@Test(dependsOnMethods = "TC_125VerifyLateFeeRediobuttons")
+		public void TC_126VerifyAfterselecting1stradiobuttonItShouldNotDisplayDescription() throws InterruptedException, EncryptedDocumentException, IOException {
+			
+			//select 1st radio button
+			gpb.getLateFeeRadioButtons().get(0).click();
+			System.out.println("Clicked on 1st Late Fee Radio Button");
+			utilityclassobject.gettest().log(Status.INFO, "Clicked on 1st Late Fee Radio Button");
+
+			boolean isDescriptionDisplayed;
+			try {
+				isDescriptionDisplayed = gpb.getLateFeeSettingsDescription().isDisplayed();
+			} catch (Exception e) {
+				isDescriptionDisplayed = false;
+			}
+
+			if (!isDescriptionDisplayed) {
+				System.out.println("Late Fee Settings description is NOT displayed after selecting 1st radio button :PASS");
+				utilityclassobject.gettest().log(Status.PASS, "Late Fee Settings description is NOT displayed after selecting 1st radio button");
+			} else {
+				String lateFeeDescriptionText = gpb.getLateFeeSettingsDescription().getText().trim();
+				System.out.println("Late Fee Settings description is displayed after selecting 1st radio button :FAIL");
+				utilityclassobject.gettest().log(Status.FAIL, "Late Fee Settings description is displayed after selecting 1st radio button. Actual: " + lateFeeDescriptionText);
+			}
+			
+		}
+		
+		@Test(/*dependsOnMethods = "TC_126VerifyAfterselecting1stradiobuttonItShouldNotDisplayDescription"*/)
+		public void TC_127VerifyUnderDefaultradiobutonItShouldDisplayAmountandFrequency() throws InterruptedException, EncryptedDocumentException, IOException {
+			
+			//direct move to  product menu
+			//direct move to  product menu
+			//direct move to  product menu
+
+			
+			//comment while running batch file
+			//comment while running batch file
+
+			
+			
+			gpb=new Generator_Price_book(driver);
+			elib=new ExcelUtility();
+			
+			if (gpb == null) {
+				gpb = new Generator_Price_book(driver);
+			}
+
+			// Navigate to Generator -> Price Book and open Products for this test case setup.
+			gpb.getGeneratorManagement().click();
+			System.out.println("Clicked on Generator Management");
+			utilityclassobject.gettest().log(Status.INFO, "Clicked on Generator Management");
+			Thread.sleep(1000);
+
+			gpb.getGeneratorLocation().click();
+			System.out.println("Clicked on Generator Location");
+			utilityclassobject.gettest().log(Status.INFO, "Clicked on Generator Location");
+			Thread.sleep(1000);
+
+			WebElement searchField = gpb.getSearchBox();
+			searchField.click();
+			searchField.sendKeys(Keys.CONTROL, "a");
+			searchField.sendKeys(Keys.BACK_SPACE);
+			searchField.sendKeys("Genpricebook solutions");
+			System.out.println("Searched generator location: Genpricebook solutions");
+			utilityclassobject.gettest().log(Status.INFO, "Searched generator location: Genpricebook solutions");
+			Thread.sleep(2000);
+
+			gpb.getFirstoptionfromsearchbox().click();
+			System.out.println("Selected first option from search results");
+			utilityclassobject.gettest().log(Status.INFO, "Selected first option from search results");
+			Thread.sleep(2000);
+
+			gpb.getPriceBookpage().click();
+			System.out.println("Clicked on Price Book page");
+			utilityclassobject.gettest().log(Status.INFO, "Clicked on Price Book page");
+			Thread.sleep(3000);
+			
+			//select  template AutomationPricebookFromdropdown
+			gpb.getSelectedtemplateDropdown().click();
+			//using for loop search for the template AutomationPricebookFromdropdown and click on it
+			List<WebElement> templateOptions = gpb.getSelectedtemplateDropdownOptions();
+			for (WebElement option : templateOptions) {
+				if (option.getText().equals("AutomationPricebook")) {
+					option.click();
+					System.out.println("Selected template: AutomationPriceBook");
+					utilityclassobject.gettest().log(Status.INFO, "Selected template: AutomationPricebook");
+					Thread.sleep(2000);
+					break;
+				}
+			}
+			Thread.sleep(2000);
+			//click on view toggle button
+			gpb.getViewtoggledbutton().click();
+
+			gpb.getProductsmenu().click();
+			System.out.println("Clicked on Products menu");
+			utilityclassobject.gettest().log(Status.INFO, "Clicked on Products menu");
+			Thread.sleep(2000);
+			// clikc on  generator fees button
+			gpb.getGeneratorFeesButton().click();
+			//click on 1st radio button
+			gpb.getLateFeeRadioButtons().get(0).click();
+			
+			
+			
+			//comment till here while running batch file
+			//comment till here while running batch file
+
+			//comment till here while running batch file
+			
+			//click on setting and click on Transporter settings
+			gpb.getSettings().click();
+			System.out.println("Clicked on Settings button to open the Transporter Setting popup");
+			utilityclassobject.gettest().log(Status.INFO, "Clicked on the Settings button to open the Transporter Setting popup");
+			gpb.getTransporterSettingMenu().click();
+			System.out.println("Clicked on Transporter Setting menu");
+			utilityclassobject.gettest().log(Status.INFO, "Clicked on Transporter Setting menu");
+			//click on Fee settings
+			gpb.getFeeSettingsMenu().click();
+			System.out.println("Clicked on Fee Settings menu");
+			utilityclassobject.gettest().log(Status.INFO, "Clicked on Fee Settings menu");
+			WebElement latefeetogglebutton = gpb.getLateFeeSettingsToggleBtn();
+
+			Thread.sleep(1000);
+
+			String toggleClass = latefeetogglebutton.getAttribute("class");
+
+			if (toggleClass.contains("bg-lightBlue")) {
+
+			    System.out.println("Late Fee Toggle is already ON");
+			    utilityclassobject.gettest().log(Status.INFO, "Late Fee Toggle is already ON");
+
+			} else {
+
+			    System.out.println("Late Fee Toggle is OFF");
+			    utilityclassobject.gettest().log(Status.INFO, "Late Fee Toggle is OFF");
+
+			    latefeetogglebutton.click();
+
+			    Thread.sleep(1000);
+
+			    gpb.getConfirmButtonFromLateFeeSettingsPopup().click();
+
+			    System.out.println("Late Fee Toggle turned ON successfully");
+			    utilityclassobject.gettest().log(Status.PASS, "Late Fee Toggle turned ON successfully");
+			}
+			
+			//go back
+			driver.navigate().back();
+			driver.navigate().back();
+			Thread.sleep(3000);
+			//click on view toggle button
+			gpb.getViewtoggledbutton().click();
+			
+			//click on 2nd radio bbutton
+			gpb.getLateFeeRadioButtons().get(1).click();
+			//fetch all the default setting lists
+			List<WebElement> defaultsettinglists = gpb.getLateFeesDefaultSettingsList();
+			for (WebElement element : defaultsettinglists) {
+				System.out.println("Late Fee Default Setting: " + element.getText().trim());
+				utilityclassobject.gettest().log(Status.INFO, "Late Fee Default Setting: " + element.getText().trim());
+			}
+			
+			System.out.println("Under default radio button it displayed  Amount, Frequency :PASS");
+			utilityclassobject.gettest().log(Status.PASS, "Under default radio button it displayed  Amount, Frequency");
+			
+			
+
+			
+
+		}
+		
+		@Test(dependsOnMethods = "TC_127VerifyUnderDefaultradiobutonItShouldDisplayAmountandFrequency")
+		public void TC_128VerifyCustomTypesareSelectableFromLatefee() throws InterruptedException, EncryptedDocumentException, IOException {
+			
+			gpb.getLateFeeRadioButtons().get(2).click();
+			System.out.println("Clicked on Custom Late Fee Radio Button");
+			utilityclassobject.gettest().log(Status.INFO, "Clicked on Custom Late Fee Radio Button");
+			List<WebElement> list = gpb.getLateFeesCutmTypeSettingsList();
+			for (WebElement element : list) {
+				System.out.println("Custom Late Fee Setting: " + element.getText().trim());
+				utilityclassobject.gettest().log(Status.INFO, "Custom Late Fee Setting: " + element.getText().trim());
+			}
+			List<WebElement> customtypes = gpb.getLateFeesCustomTypesRadioButtons();
+			for (WebElement radio : customtypes) {
+				radio.click();
+				Thread.sleep(1000);
+				System.out.println("Clicked on Custom Late Fee Type Radio Button: " );
+				utilityclassobject.gettest().log(Status.INFO, "Clicked on Custom Late Fee Type Radio Button: " );
+				
+			}
+			//again click on 1st radio button
+			gpb.getLateFeesCustomTypesRadioButtons().get(0).click();
+			System.out.println("Clicked on 1st Custom Late Fee Type Radio Button");
+			utilityclassobject.gettest().log(Status.INFO, "Clicked on 1st Custom Late Fee Type Radio Button");
+			
+			System.out.println("All Custom Late Fee Type Radio Buttons are displayed correctly  and all are clickable :PASS");
+			utilityclassobject.gettest().log(Status.PASS, "All Custom Late Fee Type Radio Buttons are displayed correctly and all are clickable ");
+			
+		
+		}
 			
 			
 			

@@ -1,173 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="13" passed="13" failed="0" skipped="0">
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-12-04T09:33:37 IST" name="Default suite" finished-at="2026-12-04T09:35:09 IST" duration-ms="91979">
+  <suite started-at="2026-12-09T15:37:59 IST" name="Default suite" finished-at="2026-12-09T15:38:54 IST" duration-ms="54615">
     <groups>
     </groups>
-    <test started-at="2026-12-04T09:33:37 IST" name="Default test" finished-at="2026-12-04T09:35:09 IST" duration-ms="91979">
+    <test started-at="2026-12-09T15:37:59 IST" name="Default test" finished-at="2026-12-09T15:38:54 IST" duration-ms="54615">
       <class name="GeneratorPricBook.Generator_priceBook_AllTC">
-        <test-method is-config="true" signature="Bc()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:33:37 IST" name="Bc" finished-at="2026-12-04T09:34:14 IST" duration-ms="36220" status="PASS">
+        <test-method is-config="true" signature="Bc()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@4135c3b]" started-at="2026-12-09T15:37:59 IST" name="Bc" finished-at="2026-12-09T15:38:24 IST" duration-ms="25184" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- Bc -->
-        <test-method is-config="true" signature="Bm()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:14 IST" name="Bm" finished-at="2026-12-04T09:34:14 IST" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="Bm()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@4135c3b]" started-at="2026-12-09T15:38:24 IST" name="Bm" finished-at="2026-12-09T15:38:24 IST" duration-ms="1" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- Bm -->
-        <test-method signature="TC_098VerifyOnhandValueDisplayRespectivrRemainigQuantities()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:14 IST" name="TC_098VerifyOnhandValueDisplayRespectivrRemainigQuantities" finished-at="2026-12-04T09:34:35 IST" duration-ms="21753" status="PASS">
+        <test-method signature="TC_127VerifyUnderDefaultradiobutonItShouldDisplayAmountandFrequency()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@4135c3b]" started-at="2026-12-09T15:38:24 IST" name="TC_127VerifyUnderDefaultradiobutonItShouldDisplayAmountandFrequency" finished-at="2026-12-09T15:38:48 IST" duration-ms="23323" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- TC_098VerifyOnhandValueDisplayRespectivrRemainigQuantities -->
-        <test-method is-config="true" signature="Am()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:35 IST" name="Am" finished-at="2026-12-04T09:34:37 IST" duration-ms="2019" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Am -->
-        <test-method signature="TC_099VerifyLowStockAlertColumnispresentbesideOnhandColumn()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:37 IST" name="TC_099VerifyLowStockAlertColumnispresentbesideOnhandColumn" finished-at="2026-12-04T09:34:37 IST" depends-on-methods="GeneratorPricBook.Generator_priceBook_AllTC.TC_098VerifyOnhandValueDisplayRespectivrRemainigQuantities" duration-ms="42" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- TC_099VerifyLowStockAlertColumnispresentbesideOnhandColumn -->
-        <test-method is-config="true" signature="Bm()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:37 IST" name="Bm" finished-at="2026-12-04T09:34:37 IST" duration-ms="0" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Bm -->
-        <test-method is-config="true" signature="Am()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:37 IST" name="Am" finished-at="2026-12-04T09:34:39 IST" duration-ms="2017" status="PASS">
+        </test-method> <!-- TC_127VerifyUnderDefaultradiobutonItShouldDisplayAmountandFrequency -->
+        <test-method is-config="true" signature="Am()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@4135c3b]" started-at="2026-12-09T15:38:48 IST" name="Am" finished-at="2026-12-09T15:38:50 IST" duration-ms="2020" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- Am -->
-        <test-method signature="TC_100VerifyEachContainerHasLowStock()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:39 IST" name="TC_100VerifyEachContainerHasLowStock" finished-at="2026-12-04T09:34:40 IST" depends-on-methods="GeneratorPricBook.Generator_priceBook_AllTC.TC_099VerifyLowStockAlertColumnispresentbesideOnhandColumn" duration-ms="763" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- TC_100VerifyEachContainerHasLowStock -->
-        <test-method is-config="true" signature="Bm()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:39 IST" name="Bm" finished-at="2026-12-04T09:34:39 IST" duration-ms="0" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Bm -->
-        <test-method is-config="true" signature="Am()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:40 IST" name="Am" finished-at="2026-12-04T09:34:42 IST" duration-ms="2007" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Am -->
-        <test-method is-config="true" signature="Bm()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:42 IST" name="Bm" finished-at="2026-12-04T09:34:42 IST" duration-ms="1" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Bm -->
-        <test-method signature="TC_101VerifyBioHazardDisplay4ItemsIntheTable()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:42 IST" name="TC_101VerifyBioHazardDisplay4ItemsIntheTable" finished-at="2026-12-04T09:34:42 IST" depends-on-methods="GeneratorPricBook.Generator_priceBook_AllTC.TC_100VerifyEachContainerHasLowStock" duration-ms="193" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- TC_101VerifyBioHazardDisplay4ItemsIntheTable -->
-        <test-method is-config="true" signature="Am()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:42 IST" name="Am" finished-at="2026-12-04T09:34:44 IST" duration-ms="2010" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Am -->
-        <test-method is-config="true" signature="Bm()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:44 IST" name="Bm" finished-at="2026-12-04T09:34:44 IST" duration-ms="2" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Bm -->
-        <test-method signature="TC_102VerifyBiohazardColumnandSharpColmnareSame()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:44 IST" name="TC_102VerifyBiohazardColumnandSharpColmnareSame" finished-at="2026-12-04T09:34:45 IST" depends-on-methods="GeneratorPricBook.Generator_priceBook_AllTC.TC_101VerifyBioHazardDisplay4ItemsIntheTable" duration-ms="583" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- TC_102VerifyBiohazardColumnandSharpColmnareSame -->
-        <test-method is-config="true" signature="Am()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:45 IST" name="Am" finished-at="2026-12-04T09:34:47 IST" duration-ms="2018" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Am -->
-        <test-method signature="TC_103VerifyNonRCRAPharmaceuticalHas9Items()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:47 IST" name="TC_103VerifyNonRCRAPharmaceuticalHas9Items" finished-at="2026-12-04T09:34:47 IST" depends-on-methods="GeneratorPricBook.Generator_priceBook_AllTC.TC_102VerifyBiohazardColumnandSharpColmnareSame" duration-ms="122" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- TC_103VerifyNonRCRAPharmaceuticalHas9Items -->
-        <test-method is-config="true" signature="Bm()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:47 IST" name="Bm" finished-at="2026-12-04T09:34:47 IST" duration-ms="0" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Bm -->
-        <test-method is-config="true" signature="Am()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:47 IST" name="Am" finished-at="2026-12-04T09:34:49 IST" duration-ms="2004" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Am -->
-        <test-method signature="TC_104VerifyNonRCRAPharmaceuticalColumnandNonRCRAOtherColumnareSame()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:49 IST" name="TC_104VerifyNonRCRAPharmaceuticalColumnandNonRCRAOtherColumnareSame" finished-at="2026-12-04T09:34:49 IST" depends-on-methods="GeneratorPricBook.Generator_priceBook_AllTC.TC_103VerifyNonRCRAPharmaceuticalHas9Items" duration-ms="307" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- TC_104VerifyNonRCRAPharmaceuticalColumnandNonRCRAOtherColumnareSame -->
-        <test-method is-config="true" signature="Bm()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:49 IST" name="Bm" finished-at="2026-12-04T09:34:49 IST" duration-ms="0" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Bm -->
-        <test-method is-config="true" signature="Am()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:49 IST" name="Am" finished-at="2026-12-04T09:34:51 IST" duration-ms="2011" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Am -->
-        <test-method signature="TC_105VerifyRCRAharmacceuticalHas9Items()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:51 IST" name="TC_105VerifyRCRAharmacceuticalHas9Items" finished-at="2026-12-04T09:34:52 IST" depends-on-methods="GeneratorPricBook.Generator_priceBook_AllTC.TC_104VerifyNonRCRAPharmaceuticalColumnandNonRCRAOtherColumnareSame" duration-ms="96" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- TC_105VerifyRCRAharmacceuticalHas9Items -->
-        <test-method is-config="true" signature="Bm()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:51 IST" name="Bm" finished-at="2026-12-04T09:34:51 IST" duration-ms="0" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Bm -->
-        <test-method is-config="true" signature="Am()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:52 IST" name="Am" finished-at="2026-12-04T09:34:54 IST" duration-ms="2016" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Am -->
-        <test-method signature="TC_106VerifyRCRAPharmaceuticalColumnandNonRCRAOtherColumnareSame()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:54 IST" name="TC_106VerifyRCRAPharmaceuticalColumnandNonRCRAOtherColumnareSame" finished-at="2026-12-04T09:34:54 IST" depends-on-methods="GeneratorPricBook.Generator_priceBook_AllTC.TC_105VerifyRCRAharmacceuticalHas9Items" duration-ms="432" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- TC_106VerifyRCRAPharmaceuticalColumnandNonRCRAOtherColumnareSame -->
-        <test-method is-config="true" signature="Bm()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:54 IST" name="Bm" finished-at="2026-12-04T09:34:54 IST" duration-ms="0" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Bm -->
-        <test-method is-config="true" signature="Am()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:54 IST" name="Am" finished-at="2026-12-04T09:34:56 IST" duration-ms="2014" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Am -->
-        <test-method signature="TC_107VerifyChemotherapyHas9Items()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:56 IST" name="TC_107VerifyChemotherapyHas9Items" finished-at="2026-12-04T09:34:56 IST" depends-on-methods="GeneratorPricBook.Generator_priceBook_AllTC.TC_106VerifyRCRAPharmaceuticalColumnandNonRCRAOtherColumnareSame" duration-ms="170" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- TC_107VerifyChemotherapyHas9Items -->
-        <test-method is-config="true" signature="Bm()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:56 IST" name="Bm" finished-at="2026-12-04T09:34:56 IST" duration-ms="0" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Bm -->
-        <test-method is-config="true" signature="Am()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:56 IST" name="Am" finished-at="2026-12-04T09:34:58 IST" duration-ms="2003" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Am -->
-        <test-method signature="TC_108VerifyChemotherapyColumnandRCRAOtherColumnareSame()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:58 IST" name="TC_108VerifyChemotherapyColumnandRCRAOtherColumnareSame" finished-at="2026-12-04T09:34:59 IST" depends-on-methods="GeneratorPricBook.Generator_priceBook_AllTC.TC_107VerifyChemotherapyHas9Items" duration-ms="371" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- TC_108VerifyChemotherapyColumnandRCRAOtherColumnareSame -->
-        <test-method is-config="true" signature="Bm()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:58 IST" name="Bm" finished-at="2026-12-04T09:34:58 IST" duration-ms="0" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Bm -->
-        <test-method is-config="true" signature="Am()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:34:59 IST" name="Am" finished-at="2026-12-04T09:35:01 IST" duration-ms="2019" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Am -->
-        <test-method signature="TC_109VerifyAbleTochangeContainerfromChemotherapytoPaperShreddingandDiplay8Items()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:35:01 IST" name="TC_109VerifyAbleTochangeContainerfromChemotherapytoPaperShreddingandDiplay8Items" finished-at="2026-12-04T09:35:01 IST" depends-on-methods="GeneratorPricBook.Generator_priceBook_AllTC.TC_108VerifyChemotherapyColumnandRCRAOtherColumnareSame" duration-ms="170" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- TC_109VerifyAbleTochangeContainerfromChemotherapytoPaperShreddingandDiplay8Items -->
-        <test-method is-config="true" signature="Bm()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:35:01 IST" name="Bm" finished-at="2026-12-04T09:35:01 IST" duration-ms="0" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Bm -->
-        <test-method is-config="true" signature="Am()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:35:01 IST" name="Am" finished-at="2026-12-04T09:35:03 IST" duration-ms="2009" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Am -->
-        <test-method signature="TC_110VerifyPaperShreddingColumnandChemotherapyColumnareSame()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:35:03 IST" name="TC_110VerifyPaperShreddingColumnandChemotherapyColumnareSame" finished-at="2026-12-04T09:35:03 IST" depends-on-methods="GeneratorPricBook.Generator_priceBook_AllTC.TC_109VerifyAbleTochangeContainerfromChemotherapytoPaperShreddingandDiplay8Items" duration-ms="427" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- TC_110VerifyPaperShreddingColumnandChemotherapyColumnareSame -->
-        <test-method is-config="true" signature="Bm()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:35:03 IST" name="Bm" finished-at="2026-12-04T09:35:03 IST" duration-ms="0" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Bm -->
-        <test-method is-config="true" signature="Am()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:35:03 IST" name="Am" finished-at="2026-12-04T09:35:05 IST" duration-ms="2007" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- Am -->
-        <test-method is-config="true" signature="Ac()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@3349e9bb]" started-at="2026-12-04T09:35:05 IST" name="Ac" finished-at="2026-12-04T09:35:09 IST" duration-ms="4017" status="PASS">
+        <test-method is-config="true" signature="Ac()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@4135c3b]" started-at="2026-12-09T15:38:50 IST" name="Ac" finished-at="2026-12-09T15:38:54 IST" duration-ms="4015" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- Ac -->
