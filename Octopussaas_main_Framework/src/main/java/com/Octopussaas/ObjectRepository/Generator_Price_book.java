@@ -1206,6 +1206,124 @@ public class Generator_Price_book {
 		return latefeescustomtypesradiobuttons;
 	}
 	
+	@FindBy(xpath = "//button[text()='Payment Processing Fees']")
+	private WebElement paymentprocessingfeesbutton;
+	
+	public WebElement getPaymentProcessingFeesButton() {
+		return paymentprocessingfeesbutton;
+	}
+	
+	@FindBy(xpath = "//h3[text()='Payment Processing Fees']")
+	private WebElement paymentprocessingfeesheader;
+	
+	public WebElement getPaymentProcessingFeesHeader() {
+		return paymentprocessingfeesheader;
+	}
+	
+	@FindBy(xpath ="//div[@class='flex items-center gap-6']")
+	private WebElement paymentprocessingfeessettingslist;
+	
+	public WebElement getPaymentProcessingFeesSettingsList() {
+		return paymentprocessingfeessettingslist;
+	}
+	
+	@FindBy(xpath = "//h2[text()='Payment Processing Fees']/../button")
+	private WebElement paymentprocessingfeessettingstogglebtn;
+	
+	public WebElement getPaymentProcessingFeesSettingsToggleBtn() {
+		return paymentprocessingfeessettingstogglebtn;
+	}
+	
+	@FindBy(xpath = "//div[contains(@class,'cursor-pointer')]/div[contains(@class,'rounded-full')]")
+	private List<WebElement> paymentprocessingfeessettingsradiobtns;
+	
+	public List<WebElement> getPaymentProcessingFeesSettingsRadioBtns() {
+		return paymentprocessingfeessettingsradiobtns;
+	}
+	
+	
+	@FindBy(xpath = "//div[@class='p-4 bg-gray-50 rounded-md border border-gray-200']")
+	private WebElement paymentprocessingfeesdescription;
+	
+	public WebElement getPaymentProcessingFeesDescription() {
+		return paymentprocessingfeesdescription;
+	}
+	
+	@FindBy(xpath = "//span[@class='text-sm text-gray-600 w-32']/..")
+	private List<WebElement> paymentprocessingfeesdefaultsettingsdetails;
+	
+	public List<WebElement> getPaymentProcessingFeesDefaultSettingsDetails() {
+		return paymentprocessingfeesdefaultsettingsdetails;
+	}
+	
+	@FindBy(xpath = "//span[normalize-space()='Flat processing fee' or normalize-space()='Percentage of payment balance']/../div")
+	private List<WebElement> applycreditcardpaymentprocessingfeesradiobuttons;
+	
+	public List<WebElement> getApplyCreditCardPaymentProcessingFeesRadioButtons() {
+		return applycreditcardpaymentprocessingfeesradiobuttons;
+	}
+	
+	@FindBy(xpath = "//div[@class='relative inline-block ']")
+	private WebElement amountfield;
+	
+	public WebElement getAmountField() {
+		return amountfield;
+	}
+	
+	@FindBy(xpath = "//span[normalize-space()='Flat ACH processing fee' or normalize-space()='Percentage of ACH payment balance']/../div")
+	private List<WebElement> applyachpaymentprocessingfeesradiobuttons;
+	
+	public List<WebElement> getApplyACHpaymentProcessingFeesRadioButtons() {
+		return applyachpaymentprocessingfeesradiobuttons;
+	}
+	
+	@FindBy(xpath = "//button[text()='Fuel Fees']")
+	private WebElement fuelfeesbutton;
+	
+	public WebElement getFuelFeesButton() {
+		return fuelfeesbutton;
+	}
+	
+	@FindBy(xpath = "//h3[text()='Fuel Fees']")
+	private WebElement fuelfeesheader;
+	
+	public WebElement getFuelFeesHeader() {
+		return fuelfeesheader;
+	}
+	
+	@FindBy(xpath = "//h2[text()='Fuel Fees']")
+	private WebElement fuelfeessubheaderfromfeesettings;
+	
+	public WebElement getFuelFeesSubHeaderFromFeeSettings() {
+		return fuelfeessubheaderfromfeesettings;
+	}
+	
+	@FindBy(xpath = "//h2[text()='Fuel Fees']/../button")
+	private WebElement fuelfeessettingstogglebtn;
+	
+	public WebElement getFuelFeesSettingsToggleBtn() {
+		return fuelfeessettingstogglebtn;
+	}
+	
+	@FindBy(xpath = "//span[text()='Percentage fuel fee']/../div")
+	private WebElement percentagefuelfeesradiobuttonfromsettings;
+	
+	public WebElement getPercentageFuelFeesRadioButtonFromSettings() {
+		return percentagefuelfeesradiobuttonfromsettings;
+	}
+	
+	@FindBy(xpath = "//span[text()='Percentage:']/../descendant::input")
+	private WebElement percentagefuelfeesinputfieldfromsettings;
+	
+	public WebElement getPercentageFuelFeesInputFieldFromSettings() {
+		return percentagefuelfeesinputfieldfromsettings;
+	}
+	
+	
+	
+	
+	
+	
 	
 	
 	

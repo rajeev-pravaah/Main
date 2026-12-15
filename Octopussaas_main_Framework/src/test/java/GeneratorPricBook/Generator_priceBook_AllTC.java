@@ -3634,6 +3634,7 @@ public class Generator_priceBook_AllTC extends BaseClassForGEneratorContacts{
 
 				for (WebElement element : chemotherapycolumns) {
 				    chemotherapyValues.add(element.getText().trim());
+				    
 				}
 				
 				if (paperShreddingValues.size() == chemotherapyValues.size()) {
@@ -4169,6 +4170,8 @@ public class Generator_priceBook_AllTC extends BaseClassForGEneratorContacts{
 
 			//comment till here while running batch file
 			
+			
+			
 			//click on setting and click on Transporter settings
 			gpb.getSettings().click();
 			System.out.println("Clicked on Settings button to open the Transporter Setting popup");
@@ -4205,6 +4208,78 @@ public class Generator_priceBook_AllTC extends BaseClassForGEneratorContacts{
 			    System.out.println("Late Fee Toggle turned ON successfully");
 			    utilityclassobject.gettest().log(Status.PASS, "Late Fee Toggle turned ON successfully");
 			}
+			WebElement paymrntprocessingfeetogglebutton = gpb.getPaymentProcessingFeesSettingsToggleBtn();
+
+			Thread.sleep(3000);
+
+			String toggleClasspay = paymrntprocessingfeetogglebutton.getAttribute("class");
+
+			if (toggleClasspay.contains("bg-lightBlue")) {
+
+			    System.out.println("Payment Processing Fee Toggle is already ON");
+			    utilityclassobject.gettest().log(Status.INFO, "Payment Processing Fee Toggle is already ON");
+
+			} else {
+
+			    System.out.println("Late Fee Toggle is OFF");
+			    utilityclassobject.gettest().log(Status.INFO, "Payment Processing Fee Toggle is OFF");
+
+			    paymrntprocessingfeetogglebutton.click();
+
+			    Thread.sleep(3000);
+
+			    gpb.getConfirmButtonFromLateFeeSettingsPopup().click();
+
+			    System.out.println("Payment processing Fee Toggle turned ON successfully");
+			    utilityclassobject.gettest().log(Status.PASS, "Payment processing  Fee Toggle turned ON successfully");
+			}
+			
+			WebElement fulefeeheader = gpb.getFuelFeesSubHeaderFromFeeSettings();
+			((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", fulefeeheader);
+			System.out.println("Scrolled to Fuel Fees header from Fee Settings");
+			utilityclassobject.gettest().log(Status.INFO, "Scrolled to Fuel Fees header from Fee Settings");
+			
+			
+			WebElement  fuelfeetogglebutton = gpb.getFuelFeesSettingsToggleBtn();
+
+			Thread.sleep(3000);
+
+			String toggleClasspay1 = fuelfeetogglebutton.getAttribute("class");
+
+			if (toggleClasspay1.contains("bg-lightBlue")) {
+
+			    System.out.println("Fuel Fee Toggle is already ON");
+			    utilityclassobject.gettest().log(Status.INFO, "Fuel Fee Toggle is already ON");
+
+			} else {
+
+			    System.out.println("Fuel Fee Toggle is OFF");
+			    utilityclassobject.gettest().log(Status.INFO, "Fuel Fee Toggle is OFF");
+
+			    fuelfeetogglebutton.click();
+
+			    Thread.sleep(3000);
+
+			    gpb.getConfirmButtonFromLateFeeSettingsPopup().click();
+
+			    System.out.println("Fuel Fee Toggle turned ON successfully");
+			    utilityclassobject.gettest().log(Status.PASS, "Fuel Fee Toggle turned ON successfully");
+			}
+			
+			gpb.getPercentageFuelFeesRadioButtonFromSettings().click();
+			System.out.println("Clicked on Percentage Fuel Fees Radio Button from Settings");
+			utilityclassobject.gettest().log(Status.INFO, "Clicked on Percentage Fuel Fees Radio Button from Settings");
+			//pass percenge fule fee value from excel
+			
+			gpb.getPercentageFuelFeesInputFieldFromSettings().clear();
+			ExcelUtility elib = new ExcelUtility();
+			String perc = elib.getDataFromExcel("Generator price book", 13, 1);
+			gpb.getPercentageFuelFeesInputFieldFromSettings().sendKeys(perc);
+			System.out.println("Entered Percentage Fuel Fees value from Excel: " + perc);
+			utilityclassobject.gettest().log(Status.INFO, "Entered Percentage Fuel Fees value from Excel: " + perc);
+			///clickon fuel fee header
+			gpb.getFuelFeesSubHeaderFromFeeSettings().click();
+			Thread.sleep(3000);
 			
 			//go back
 			driver.navigate().back();
@@ -4261,14 +4336,140 @@ public class Generator_priceBook_AllTC extends BaseClassForGEneratorContacts{
 		
 		}
 			
+		@Test(dependsOnMethods = "TC_128VerifyCustomTypesareSelectableFromLatefee")
+		public void TC_129VerifyPaymentprocessingFeePageandCheckAllSettings() throws InterruptedException, EncryptedDocumentException, IOException {
+			
+			gpb.getPaymentProcessingFeesButton().click();
+			if(gpb.getPaymentProcessingFeesHeader().isDisplayed()) {
+				System.out.println("Payment Processing Fees page   is displayed  :PASS");
+				utilityclassobject.gettest().log(Status.PASS, "Payment Processing Feespage is displayed ");
+			} else {
+				System.out.println("Payment Processing Fees page is NOT displayed  :FAIL");
+				utilityclassobject.gettest().log(Status.FAIL, "Payment Processing Fees page is NOT displayed");
+			}
+		
+			if(gpb.getPaymentProcessingFeesSettingsList().isDisplayed()) {
+				System.out.println("Payment Processing Fees settings are displayed  :PASS");
+				utilityclassobject.gettest().log(Status.PASS, "Payment Processing Fees settings are displayed ");
+			} else {
+				System.out.println("Payment Processing Fees settings are NOT displayed  :FAIL");
+				utilityclassobject.gettest().log(Status.FAIL, "Payment Processing Fees settings are NOT displayed");
+			}
+			Thread.sleep(3000);
 			
 			
-				
-				
+		}
 			
+		
+		@Test(dependsOnMethods = "TC_129VerifyPaymentprocessingFeePageandCheckAllSettings")
+		public void TC_130VerifyPaymentProcessingFeeWhenClickOnOFfButtonNothingShouldBeDisplay() throws InterruptedException, EncryptedDocumentException, IOException {
+			gpb.getPaymentProcessingFeesSettingsRadioBtns().get(0).click();
+		
 
+			boolean isDescriptionDisplayed;
+			try {
+				isDescriptionDisplayed = gpb.getPaymentProcessingFeesDescription().isDisplayed();
+			} catch (Exception e) {
+				isDescriptionDisplayed = false;
+			}
 
+			if (!isDescriptionDisplayed) {
+				System.out.println("Payment Processing Fee Settings description is NOT displayed after selecting 1st radio button :PASS");
+				utilityclassobject.gettest().log(Status.PASS, "Payment Processing Fee Settings description is NOT displayed after selecting 1st radio button");
+			} else {
+				String lateFeeDescriptionText = gpb.getLateFeeSettingsDescription().getText().trim();
+				System.out.println("Payment Processing Fee Settings description is displayed after selecting 1st radio button :FAIL");
+				utilityclassobject.gettest().log(Status.FAIL, "Payment Processing Fee Settings description is displayed after selecting 1st radio button. Actual: " + lateFeeDescriptionText);
+			}
+			
+			
+			
+		}
+		
+		
+		@Test(dependsOnMethods = "TC_130VerifyPaymentProcessingFeeWhenClickOnOFfButtonNothingShouldBeDisplay")
+		public void TC_131VerifyPaymentProcessingFeeDefaultSettingMenu() throws InterruptedException, EncryptedDocumentException, IOException {
+			
+			gpb.getPaymentProcessingFeesSettingsRadioBtns().get(1).click();
+			System.out.println("Clicked on Default Payment Processing Fee Radio Button");
+			utilityclassobject.gettest().log(Status.INFO, "Clicked on Default Payment Processing Fee Radio Button");
+			List<WebElement> list = gpb.getPaymentProcessingFeesDefaultSettingsDetails();
+			for (WebElement element : list) {
+				System.out.println(element.getText().trim());
+				utilityclassobject.gettest().log(Status.INFO, element.getText().trim());
+			}
+			//fetch the second value and check it is in dollar format
+			String amount = gpb.getPaymentProcessingFeesDefaultSettingsDetails().get(1).getText().trim();
+			//verify amout should be in $ or percentage format
+			if(amount.contains("$") || amount.contains("%")) {
+				System.out.println("Payment Processing Fee Amount is displayed in correct format :PASS");
+				utilityclassobject.gettest().log(Status.PASS, "Payment Processing Fee Amount is displayed in correct format");
+			} else {
+				System.out.println("Payment Processing Fee Amount is NOT displayed in correct format :FAIL");
+				utilityclassobject.gettest().log(Status.FAIL, "Payment Processing Fee Amount is NOT displayed in correct format");
+			}
+			
+			System.out.println("Default Payment Processing Fee Settings are displayed correctly  :PASS");
+			utilityclassobject.gettest().log(Status.PASS, "Default Payment Processing Fee Settings are displayed correctly ");
+			
+			
+			
+		}
+		@Test(dependsOnMethods = "TC_131VerifyPaymentProcessingFeeDefaultSettingMenu")
+		public void TC_132VerifyPaymentProcessingFeeCustomAmountFieldForBothCreditCardandACHpayment() throws InterruptedException, EncryptedDocumentException, IOException {
+			
+			gpb.getPaymentProcessingFeesSettingsRadioBtns().get(2).click();
+			System.out.println("Clicked on Custom Payment Processing Fee Radio Button");
+			utilityclassobject.gettest().log(Status.INFO, "Clicked on Custom Payment Processing Fee Radio Button");
+			List<WebElement> creditcardfees = gpb.getApplyCreditCardPaymentProcessingFeesRadioButtons();
+			for (WebElement radio : creditcardfees) {
+				radio.click();
+				Thread.sleep(1000);
+				System.out.println("Clicked on Apply Credit Card Payment Processing Fee Radio Button: " );
+				utilityclassobject.gettest().log(Status.INFO, "Clicked on Apply Credit Card Payment Processing Fee Radio Button: " );
+				if(gpb.getAmountField().isDisplayed())
+				{
+					System.out.println("Amount field is displayed for the selected radio button :PASS");
+					utilityclassobject.gettest().log(Status.PASS, "Amount field is displayed for the selected radio button");
+				}
+				
+			}
+			List<WebElement> achpayments = gpb.getApplyACHpaymentProcessingFeesRadioButtons();
+			for (WebElement radio : achpayments) {
+				radio.click();
+				Thread.sleep(1000);
+				System.out.println("Clicked on Apply ACH Payment Processing Fee Radio Button: " );
+				utilityclassobject.gettest().log(Status.INFO, "Clicked on Apply ACH Payment Processing Fee Radio Button: " );
+				if(gpb.getAmountField().isDisplayed())
+				{
+					System.out.println("Amount field is displayed for the selected radio button :PASS");
+					utilityclassobject.gettest().log(Status.PASS, "Amount field is displayed for the selected radio button");
+				}
+				
+			}
+			System.out.println("Custom Payment Processing Fee Amount fields are displayed correctly for both Credit Card and ACH payment :PASS");
+			utilityclassobject.gettest().log(Status.PASS, "Custom Payment Processing Fee Amount fields are displayed correctly for both Credit Card and ACH payment");
+		
+		
+		}
+		
+		@Test(dependsOnMethods = "TC_132VerifyPaymentProcessingFeeCustomAmountFieldForBothCreditCardandACHpayment")
+		public void TC_133VerifyFuleFeemanunavigation() throws InterruptedException, EncryptedDocumentException, IOException {
+			gpb.getFuelFeesButton().click();
+			System.out.println("Clicked on Fuel Fees button to open the Fuel Fees ");
+			utilityclassobject.gettest().log(Status.INFO, "Clicked on Fuel Fees button to open the Fuel Fees ");
+			if(gpb.getFuelFeesHeader().isDisplayed()) {
+				System.out.println("Fuel Fees page   is displayed  :PASS");
+				utilityclassobject.gettest().log(Status.PASS, "Fuel Fees page is displayed ");
+			} else {
+				System.out.println("Fuel Fees page is NOT displayed  :FAIL");
+				utilityclassobject.gettest().log(Status.FAIL, "Fuel Fees page is NOT displayed");
+			}
+			//click on settings and click on Transporter settings and click on Fee settings 
+			
+		
+		}
 }
 			
 			
-			 
+			 E
