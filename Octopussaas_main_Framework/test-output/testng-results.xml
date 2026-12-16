@@ -1,29 +1,113 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+<testng-results ignored="0" total="8" passed="8" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-12-15T14:31:07 IST" name="Default suite" finished-at="2026-12-15T14:32:07 IST" duration-ms="59116">
+  <suite started-at="2026-12-16T15:56:45 IST" name="Default suite" finished-at="2026-12-16T15:59:08 IST" duration-ms="143260">
     <groups>
     </groups>
-    <test started-at="2026-12-15T14:31:07 IST" name="Default test" finished-at="2026-12-15T14:32:07 IST" duration-ms="59116">
+    <test started-at="2026-12-16T15:56:45 IST" name="Default test" finished-at="2026-12-16T15:59:08 IST" duration-ms="143260">
       <class name="GeneratorPricBook.Generator_priceBook_AllTC">
-        <test-method is-config="true" signature="Bc()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@6f1de4c7]" started-at="2026-12-15T14:31:07 IST" name="Bc" finished-at="2026-12-15T14:31:31 IST" duration-ms="23657" status="PASS">
+        <test-method is-config="true" signature="Bc()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:56:45 IST" name="Bc" finished-at="2026-12-16T15:57:08 IST" duration-ms="23370" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- Bc -->
-        <test-method is-config="true" signature="Bm()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@6f1de4c7]" started-at="2026-12-15T14:31:31 IST" name="Bm" finished-at="2026-12-15T14:31:31 IST" duration-ms="1" status="PASS">
+        <test-method is-config="true" signature="Bm()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:57:08 IST" name="Bm" finished-at="2026-12-16T15:57:08 IST" duration-ms="1" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- Bm -->
-        <test-method signature="TC_127VerifyUnderDefaultradiobutonItShouldDisplayAmountandFrequency()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@6f1de4c7]" started-at="2026-12-15T14:31:31 IST" name="TC_127VerifyUnderDefaultradiobutonItShouldDisplayAmountandFrequency" finished-at="2026-12-15T14:32:01 IST" duration-ms="29386" status="PASS">
+        <test-method signature="TC_127VerifyUnderDefaultradiobutonItShouldDisplayAmountandFrequency()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:57:08 IST" name="TC_127VerifyUnderDefaultradiobutonItShouldDisplayAmountandFrequency" finished-at="2026-12-16T15:57:38 IST" duration-ms="29974" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- TC_127VerifyUnderDefaultradiobutonItShouldDisplayAmountandFrequency -->
-        <test-method is-config="true" signature="Am()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@6f1de4c7]" started-at="2026-12-15T14:32:01 IST" name="Am" finished-at="2026-12-15T14:32:03 IST" duration-ms="2012" status="PASS">
+        <test-method is-config="true" signature="Am()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:57:38 IST" name="Am" finished-at="2026-12-16T15:57:40 IST" duration-ms="2007" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- Am -->
-        <test-method is-config="true" signature="Ac()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@6f1de4c7]" started-at="2026-12-15T14:32:03 IST" name="Ac" finished-at="2026-12-15T14:32:07 IST" duration-ms="4022" status="PASS">
+        <test-method signature="TC_128VerifyCustomTypesareSelectableFromLatefee()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:57:40 IST" name="TC_128VerifyCustomTypesareSelectableFromLatefee" finished-at="2026-12-16T15:57:42 IST" depends-on-methods="GeneratorPricBook.Generator_priceBook_AllTC.TC_127VerifyUnderDefaultradiobutonItShouldDisplayAmountandFrequency" duration-ms="2184" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TC_128VerifyCustomTypesareSelectableFromLatefee -->
+        <test-method is-config="true" signature="Bm()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:57:40 IST" name="Bm" finished-at="2026-12-16T15:57:40 IST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Bm -->
+        <test-method is-config="true" signature="Am()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:57:42 IST" name="Am" finished-at="2026-12-16T15:57:44 IST" duration-ms="2009" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Am -->
+        <test-method signature="TC_129VerifyPaymentprocessingFeePageandCheckAllSettings()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:57:44 IST" name="TC_129VerifyPaymentprocessingFeePageandCheckAllSettings" finished-at="2026-12-16T15:57:47 IST" depends-on-methods="GeneratorPricBook.Generator_priceBook_AllTC.TC_128VerifyCustomTypesareSelectableFromLatefee" duration-ms="3063" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TC_129VerifyPaymentprocessingFeePageandCheckAllSettings -->
+        <test-method is-config="true" signature="Bm()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:57:44 IST" name="Bm" finished-at="2026-12-16T15:57:44 IST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Bm -->
+        <test-method is-config="true" signature="Am()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:57:47 IST" name="Am" finished-at="2026-12-16T15:57:49 IST" duration-ms="2012" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Am -->
+        <test-method is-config="true" signature="Bm()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:57:49 IST" name="Bm" finished-at="2026-12-16T15:57:49 IST" duration-ms="1" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Bm -->
+        <test-method signature="TC_130VerifyPaymentProcessingFeeWhenClickOnOFfButtonNothingShouldBeDisplay()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:57:49 IST" name="TC_130VerifyPaymentProcessingFeeWhenClickOnOFfButtonNothingShouldBeDisplay" finished-at="2026-12-16T15:58:19 IST" depends-on-methods="GeneratorPricBook.Generator_priceBook_AllTC.TC_129VerifyPaymentprocessingFeePageandCheckAllSettings" duration-ms="30071" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TC_130VerifyPaymentProcessingFeeWhenClickOnOFfButtonNothingShouldBeDisplay -->
+        <test-method is-config="true" signature="Am()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:58:19 IST" name="Am" finished-at="2026-12-16T15:58:21 IST" duration-ms="2011" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Am -->
+        <test-method signature="TC_131VerifyPaymentProcessingFeeDefaultSettingMenu()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:58:21 IST" name="TC_131VerifyPaymentProcessingFeeDefaultSettingMenu" finished-at="2026-12-16T15:58:21 IST" depends-on-methods="GeneratorPricBook.Generator_priceBook_AllTC.TC_130VerifyPaymentProcessingFeeWhenClickOnOFfButtonNothingShouldBeDisplay" duration-ms="89" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TC_131VerifyPaymentProcessingFeeDefaultSettingMenu -->
+        <test-method is-config="true" signature="Bm()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:58:21 IST" name="Bm" finished-at="2026-12-16T15:58:21 IST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Bm -->
+        <test-method is-config="true" signature="Am()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:58:21 IST" name="Am" finished-at="2026-12-16T15:58:23 IST" duration-ms="2009" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Am -->
+        <test-method is-config="true" signature="Bm()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:58:23 IST" name="Bm" finished-at="2026-12-16T15:58:23 IST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Bm -->
+        <test-method signature="TC_132VerifyPaymentProcessingFeeCustomAmountFieldForBothCreditCardandACHpayment()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:58:23 IST" name="TC_132VerifyPaymentProcessingFeeCustomAmountFieldForBothCreditCardandACHpayment" finished-at="2026-12-16T15:58:28 IST" depends-on-methods="GeneratorPricBook.Generator_priceBook_AllTC.TC_131VerifyPaymentProcessingFeeDefaultSettingMenu" duration-ms="4251" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TC_132VerifyPaymentProcessingFeeCustomAmountFieldForBothCreditCardandACHpayment -->
+        <test-method is-config="true" signature="Am()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:58:28 IST" name="Am" finished-at="2026-12-16T15:58:30 IST" duration-ms="2007" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Am -->
+        <test-method signature="TC_133VerifyFuleFeemanunavigation()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:58:30 IST" name="TC_133VerifyFuleFeemanunavigation" finished-at="2026-12-16T15:58:30 IST" depends-on-methods="GeneratorPricBook.Generator_priceBook_AllTC.TC_132VerifyPaymentProcessingFeeCustomAmountFieldForBothCreditCardandACHpayment" duration-ms="49" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TC_133VerifyFuleFeemanunavigation -->
+        <test-method is-config="true" signature="Bm()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:58:30 IST" name="Bm" finished-at="2026-12-16T15:58:30 IST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Bm -->
+        <test-method is-config="true" signature="Am()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:58:30 IST" name="Am" finished-at="2026-12-16T15:58:32 IST" duration-ms="2008" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Am -->
+        <test-method signature="TC_134VerifyFuleFeeDescriptionisbalnk()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:58:32 IST" name="TC_134VerifyFuleFeeDescriptionisbalnk" finished-at="2026-12-16T15:59:02 IST" depends-on-methods="GeneratorPricBook.Generator_priceBook_AllTC.TC_133VerifyFuleFeemanunavigation" duration-ms="30092" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- TC_134VerifyFuleFeeDescriptionisbalnk -->
+        <test-method is-config="true" signature="Bm()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:58:32 IST" name="Bm" finished-at="2026-12-16T15:58:32 IST" duration-ms="0" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Bm -->
+        <test-method is-config="true" signature="Am()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:59:02 IST" name="Am" finished-at="2026-12-16T15:59:04 IST" duration-ms="2002" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Am -->
+        <test-method is-config="true" signature="Ac()[pri:0, instance:GeneratorPricBook.Generator_priceBook_AllTC@459e9125]" started-at="2026-12-16T15:59:04 IST" name="Ac" finished-at="2026-12-16T15:59:08 IST" duration-ms="4003" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- Ac -->

@@ -6,9 +6,16 @@
       <class name="GeneratorPricBook.Generator_priceBook_AllTC">
         <methods>
           <include name="Ac"/>
+          <include name="TC_133VerifyFuleFeemanunavigation"/>
+          <include name="TC_131VerifyPaymentProcessingFeeDefaultSettingMenu"/>
+          <include name="TC_134VerifyFuleFeeDescriptionisbalnk"/>
           <include name="Bc"/>
+          <include name="TC_128VerifyCustomTypesareSelectableFromLatefee"/>
+          <include name="TC_130VerifyPaymentProcessingFeeWhenClickOnOFfButtonNothingShouldBeDisplay"/>
           <include name="Bm"/>
+          <include name="TC_132VerifyPaymentProcessingFeeCustomAmountFieldForBothCreditCardandACHpayment"/>
           <include name="TC_127VerifyUnderDefaultradiobutonItShouldDisplayAmountandFrequency"/>
+          <include name="TC_129VerifyPaymentprocessingFeePageandCheckAllSettings"/>
           <include name="Am"/>
         </methods>
       </class> <!-- GeneratorPricBook.Generator_priceBook_AllTC -->

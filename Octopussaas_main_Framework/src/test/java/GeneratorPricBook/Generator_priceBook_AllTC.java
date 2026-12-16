@@ -4172,6 +4172,7 @@ public class Generator_priceBook_AllTC extends BaseClassForGEneratorContacts{
 			
 			
 			
+			
 			//click on setting and click on Transporter settings
 			gpb.getSettings().click();
 			System.out.println("Clicked on Settings button to open the Transporter Setting popup");
@@ -4377,9 +4378,9 @@ public class Generator_priceBook_AllTC extends BaseClassForGEneratorContacts{
 				System.out.println("Payment Processing Fee Settings description is NOT displayed after selecting 1st radio button :PASS");
 				utilityclassobject.gettest().log(Status.PASS, "Payment Processing Fee Settings description is NOT displayed after selecting 1st radio button");
 			} else {
-				String lateFeeDescriptionText = gpb.getLateFeeSettingsDescription().getText().trim();
+				String paymentprocessingfeeFeeDescriptionText = gpb.getPaymentProcessingFeesDescription().getText().trim();
 				System.out.println("Payment Processing Fee Settings description is displayed after selecting 1st radio button :FAIL");
-				utilityclassobject.gettest().log(Status.FAIL, "Payment Processing Fee Settings description is displayed after selecting 1st radio button. Actual: " + lateFeeDescriptionText);
+				utilityclassobject.gettest().log(Status.FAIL, "Payment Processing Fee Settings description is displayed after selecting 1st radio button. Actual: " + paymentprocessingfeeFeeDescriptionText);
 			}
 			
 			
@@ -4465,11 +4466,39 @@ public class Generator_priceBook_AllTC extends BaseClassForGEneratorContacts{
 				System.out.println("Fuel Fees page is NOT displayed  :FAIL");
 				utilityclassobject.gettest().log(Status.FAIL, "Fuel Fees page is NOT displayed");
 			}
-			//click on settings and click on Transporter settings and click on Fee settings 
 			
 		
+		}
+		
+		@Test(dependsOnMethods = "TC_133VerifyFuleFeemanunavigation")
+		public void TC_134VerifyFuleFeeDescriptionisbalnk() throws InterruptedException, EncryptedDocumentException, IOException {
+			//click on first radio button
+			gpb.getFuelFeesSettingsRadioButtons().get(0).click();
+			System.out.println("Clicked on 1st Fuel Fees Radio Button : OFF");
+			utilityclassobject.gettest().log(Status.INFO, "Clicked on 1st Fuel Fees Radio Button : OFF");
+			//verify the description is not displayed
+			boolean isDescriptionDisplayed;
+			try {
+				isDescriptionDisplayed = gpb.getFuelFeesDescriptionFromSettings().isDisplayed();
+			} catch (Exception e) {
+				isDescriptionDisplayed = false;
+			}
+
+			if (!isDescriptionDisplayed) {
+				System.out.println("Fuel Fee Settings description is NOT displayed after selecting 1st radio button OFF :PASS");
+				utilityclassobject.gettest().log(Status.PASS, "Fuel Fee Settings description is NOT displayed after selecting 1st radio button OFF");
+			} else {
+				String fuelFeeDescriptionText = gpb.getLateFeeSettingsDescription().getText().trim();
+				System.out.println("Fuel Fee Settings description is displayed after selecting 1st radio button OFF :FAIL");
+				utilityclassobject.gettest().log(Status.FAIL, "Fuel Fee Settings description is displayed after selecting 1st radio button OFF. Actual: " + fuelFeeDescriptionText);
+			}
+			
+			
+			
+			
+			
 		}
 }
 			
 			
-			 E
+			 

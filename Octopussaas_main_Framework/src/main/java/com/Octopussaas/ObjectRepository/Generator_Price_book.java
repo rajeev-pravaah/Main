@@ -1263,7 +1263,7 @@ public class Generator_Price_book {
 		return applycreditcardpaymentprocessingfeesradiobuttons;
 	}
 	
-	@FindBy(xpath = "//div[@class='relative inline-block ']")
+	@FindBy(xpath = "(//input[@type='number'])[2]")
 	private WebElement amountfield;
 	
 	public WebElement getAmountField() {
@@ -1319,6 +1319,20 @@ public class Generator_Price_book {
 		return percentagefuelfeesinputfieldfromsettings;
 	}
 	
+	
+	@FindBy(xpath = "//div[contains(@class,'cursor-pointer')]/div[contains(@class,'rounded-full')]")
+	private List<WebElement> fuelfeessettingsradiobuttons;
+	
+	public List<WebElement> getFuelFeesSettingsRadioButtons() {
+		return fuelfeessettingsradiobuttons;
+	}
+	
+	@FindBy(xpath = "//div[@class='p-4 bg-gray-50 rounded-md border border-gray-200']")
+	private WebElement fuelfeesdescriptionfromsettings;
+	
+	public WebElement getFuelFeesDescriptionFromSettings() {
+		return fuelfeesdescriptionfromsettings;
+	}
 	
 	
 	
